@@ -5,6 +5,7 @@
 :root{--ink:#172033;--muted:#64748b;--bg:#f3f6fb;--card:#fff;--blue:#3157c8;--green:#21845b;--orange:#c87521;--red:#c44747;--line:#dce4ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.85}header{background:linear-gradient(125deg,#15254a,#344fa6 60%,#087f8c);color:white;padding:36px 20px;text-align:center}header h1{font-size:clamp(25px,4vw,39px);margin:0}header p{margin:5px;color:#e0eaff}.tag{display:inline-block;border:1px solid #ffffff70;border-radius:25px;padding:3px 13px;font-size:13px}main{max-width:1050px;margin:24px auto;padding:0 16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:17px 0;box-shadow:0 5px 18px #2538580a}h2{font-size:23px;margin:0 0 12px;color:#243d83;border-bottom:2px solid #e7edfa;padding-bottom:8px}h3{font-size:18px;margin:18px 0 8px;color:#245e79}.en{direction:ltr;unicode-bidi:embed;display:inline-block;color:#3655a6;font-weight:bold}.lead{font-size:17px;color:#334155}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}.mini{background:#f7f9fd;border:1px solid var(--line);padding:13px;border-radius:12px}.mini b{color:#29499a}.note,.warn,.good{padding:12px 15px;border-radius:9px;margin:13px 0}.note{background:#eef5ff;border-right:4px solid var(--blue)}.warn{background:#fff6ed;border-right:4px solid var(--orange)}.good{background:#effaf4;border-right:4px solid var(--green)}.flow{display:flex;align-items:stretch;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}.node{background:#edf2ff;border:1px solid #b9c8f4;border-radius:11px;padding:11px;text-align:center;min-width:125px;flex:1}.node strong{display:block;color:#2848a0}.arrow{align-self:center;color:#7585aa;font-size:22px}svg{max-width:100%;height:auto;display:block;margin:12px auto;direction:ltr;unicode-bidi:isolate}.caption{text-align:center;color:var(--muted);font-size:13px}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:9px;text-align:right;vertical-align:top}th{background:#eaf0ff;color:#263f86}tr:nth-child(even) td{background:#fafcff}ul,ol{padding-right:24px}li{margin:5px 0}footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}@media(max-width:600px){.card{padding:16px}table{font-size:12px}th,td{padding:6px}}@media print{body{background:white}.card{box-shadow:none;break-inside:avoid}header{print-color-adjust:exact}.note,.warn,.good,th{print-color-adjust:exact}}
 
 bdi{white-space:nowrap}
+.vid{margin:18px 0 8px;padding:12px;border-radius:16px;background:linear-gradient(90deg,#fff1f1,#fff);border:1px solid #f3b4b4;border-right:5px solid #e62117}.vid .vh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;color:#7a1010}.vid .play{width:34px;height:34px;border-radius:50%;background:#e62117;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px}.vid .vt{color:#555;font-size:.92em}.vid video{display:block;width:100%;max-width:360px;aspect-ratio:9/16;margin:0 auto;border-radius:12px;background:#000}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3157c8"/></marker>
@@ -83,6 +84,7 @@ bdi{white-space:nowrap}
 <b>الخطوة 2 — بتات الصفحة:</b> <span class="en">100 × 25 × 10 = 25 000</span> بت.<br>
 <b>الخطوة 3 — 10 صفحات:</b> <span class="en">25 000 × 10 = 250 000</span> بت.<br>
 <b>الخطوة 4 — الزمن:</b> <span class="en">250 000 / 9600 = 26.04 s</span> ← حوالي <b>27 ثانية</b>.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 1</b><span class="vt">أساسيات الاتصال ومعدل البود</span></div><video controls preload="none" playsinline poster="videos4/part1.jpg" src="videos4/part1.mp4"></video></div>
 </section>
 
 <section class="card"><h2>2. بروتوكول UART — Universal Asynchronous Receiver Transmitter</h2>
@@ -114,6 +116,7 @@ bdi{white-space:nowrap}
 <tr><td>بنية الحزمة قابلة للتغيير إذا اتفق الطرفان</td><td>—</td></tr>
 <tr><td>موثّق ومستعمل بكثرة</td><td>—</td></tr></table>
 <div class="good"><b>ملاحظة:</b> UART <b>عتاد مخصص</b> (دارة في المتحكم أو شريحة مستقلة)، بخلاف SPI و <bdi>I2C</bdi> اللذين هما <b>بروتوكولا اتصال</b> فقط. استعمالاته: مستقبلات GPS، وحدات Bluetooth، مودم GSM و GPRS، تطبيقات RFID.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 2</b><span class="vt">بروتوكول UART</span></div><video controls preload="none" playsinline poster="videos4/part2.jpg" src="videos4/part2.mp4"></video></div>
 </section>
 
 <section class="card"><h2>3. بروتوكول SPI — Serial Peripheral Interface</h2>
@@ -163,6 +166,7 @@ bdi{white-space:nowrap}
 <tr><td>أسرع من <bdi>I2C</bdi> (تقريباً الضعف)</td><td>لا فحص أخطاء مثل التكافؤ في UART</td></tr>
 <tr><td>MISO و MOSI منفصلان: إرسال واستقبال معاً</td><td>سيد واحد فقط</td></tr></table>
 <p><b>يستعمل مع:</b> حساسات (حرارة، ضغط، ADC، شاشات لمس)، أجهزة تحكم (Audio codec، مقاومات رقمية، DAC)، ذواكر Flash و EEPROM، ساعات الوقت الحقيقي، شاشات LCD، بطاقات SD و MMC.</p>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 3</b><span class="vt">بروتوكول SPI</span></div><video controls preload="none" playsinline poster="videos4/part3.jpg" src="videos4/part3.mp4"></video></div>
 </section>
 
 <section class="card"><h2>4. بروتوكول <bdi>I2C</bdi> — Inter-Integrated Circuit</h2>
@@ -207,6 +211,7 @@ bdi{white-space:nowrap}
 <tr><td><bdi>ACK/NACK</bdi> يؤكد كل إطار</td><td>عتاد أعقد من SPI</td></tr>
 <tr><td>عتاد أبسط من UART</td><td>—</td></tr></table>
 <p><b>سرعات <bdi>I2C</bdi> في <bdi>TM4C123</bdi>:</b> <bdi>Standard 100 Kbps</bdi> · <bdi>Fast 400 Kbps</bdi> · <bdi>Fast-plus 1 Mbps</bdi> · <bdi>High-speed</bdi> <bdi dir="ltr">3.33 Mbps</bdi>.</p>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 4</b><span class="vt">بروتوكول I2C</span></div><video controls preload="none" playsinline poster="videos4/part4.jpg" src="videos4/part4.mp4"></video></div>
 </section>
 
 <section class="card"><h2>5. المقارنة الشاملة: UART و SPI و <bdi>I2C</bdi></h2>
@@ -221,6 +226,7 @@ bdi{white-space:nowrap}
 <tr><td>ترتيب البتات</td><td>LSB أولاً</td><td>MSB أولاً (MOSI)</td><td>MSB أولاً</td></tr>
 <tr><td>السرعة</td><td>الأبطأ</td><td>الأسرع</td><td>متوسطة</td></tr></table>
 <div class="note"><b>فكّر:</b> أي بروتوكول تختار لـ: (أ) بطاقة SD تسجل فيديو، (ب) عشرة حساسات حرارة على لوحة واحدة، (ج) وحدة GPS؟<br><b>الجواب:</b> (أ) <b>SPI</b>: أسرع وتدفق مستمر. (ب) <b><bdi>I2C</bdi></b>: سلكان لكل الحساسات، كل حساس بعنوان. (ج) <b>UART</b>: وحدات GPS ترسل جملاً نصية تسلسلياً.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 5</b><span class="vt">المقارنة: أيها تختار؟</span></div><video controls preload="none" playsinline poster="videos4/part5.jpg" src="videos4/part5.mp4"></video></div>
 </section>
 
 <section class="card"><h2>6. الناقل التسلسلي العام — USB</h2>
@@ -257,6 +263,7 @@ bdi{white-space:nowrap}
 <tr><td dir="ltr" style="text-align:right"><b>Bulk</b></td><td>طابعات وماسحات تستقبل البيانات في حزمة كبيرة</td></tr>
 <tr><td dir="ltr" style="text-align:right"><b>Interrupt</b></td><td>كميات صغيرة تحتاج اهتماماً فورياً (فأرة، لوحة مفاتيح)</td></tr></table>
 <p><b>كل عملية نقل USB:</b> حزمة <b>Token</b> (ترويسة تحدد ما سيأتي) ← حزمة <b>Data</b> اختيارية (الحمولة) ← حزمة <b>Status</b> (تأكيد العملية وتصحيح الأخطاء).</p>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 6</b><span class="vt">الناقل USB</span></div><video controls preload="none" playsinline poster="videos4/part6.jpg" src="videos4/part6.mp4"></video></div>
 </section>
 
 <section class="card"><h2>7. البرمجة على <bdi>TM4C123</bdi> — Implementing UART, <bdi>I2C and SPI</bdi></h2>
@@ -293,6 +300,7 @@ bdi{white-space:nowrap}
 <div class="note"><b>مثال محلول:</b> BR = <bdi dir="ltr">50 kHz</bdi>، <bdi>SCR = 3</bdi>، SysClk = <bdi dir="ltr">16 MHz</bdi>.<br><span class="en">50 000 = 16 000 000 / (X × (1 + 3))</span> ← <span class="en">X × 4 = 320</span> ← <span class="en">X = 80 = 0x50</span>.</div>
 <p><b>خطوات الإرسال:</b> RCGCSSI ← تعطيل SSI (<bdi>SSICR1)</bdi> ← المعدل (<bdi>SSICPSR + SSICR0)</bdi> ← النمط والقطبية والطور وعرض البيانات (<bdi>SSICR0)</bdi> ← وضع السيد (<bdi>SSICR1)</bdi> ← تفعيل ← خفض SS ← انتظار TNF ثم الكتابة في SSIDR ← انتظار انتهاء الإرسال ← رفع SS.</p>
 <div class="good"><b>دراسة حالة "Sensor Hub BoosterPack":</b> منطاد أرصاد جوية بأربعة حساسات: مقياس تسارع (تسارع المنطاد)، جيروسكوب (وضعيته)، حرارة وضغط (البيئة). البيانات ترسل للمحطة الأرضية عبر الأقمار الصناعية للنشرات الجوية.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 7</b><span class="vt">حسابات UART و I2C و SPI على TM4C123</span></div><video controls preload="none" playsinline poster="videos4/part7.jpg" src="videos4/part7.mp4"></video></div>
 </section>
 
 <section class="card"><h2>8. أساسيات الشبكات المدمجة وإنترنت الأشياء — Embedded Networking &amp; IoT</h2>
@@ -345,6 +353,7 @@ bdi{white-space:nowrap}
 <tr><td dir="ltr" style="text-align:right">2. <b>Data Link</b></td><td>"شرطي المرور": ينظم الوصول للوسط عند التصادم + كشف الأخطاء وتصحيحها</td></tr>
 <tr><td dir="ltr" style="text-align:right">1. <b>Physical</b></td><td>الوسط الفيزيائي للبتات (نحاس، ألياف، <bdi dir="ltr">2.4 GHz</bdi> ISM لـ ZigBee)</td></tr></table>
 <p><b>اختيار التقنية اللاسلكية</b> يعتمد على: مدى الاتصال، عرض النطاق، الأمن، واستهلاك الطاقة.</p>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 8</b><span class="vt">IoT و IPv6 وشبكات الحساسات و OSI</span></div><video controls preload="none" playsinline poster="videos4/part8.jpg" src="videos4/part8.mp4"></video></div>
 </section>
 
 <section class="card"><h2>9. <bdi>Wi-Fi</bdi> ووحدة <bdi>CC3100</bdi></h2>
@@ -371,6 +380,7 @@ bdi{white-space:nowrap}
 <li><b>HTTP Server:</b> <bdi>CC3100</bdi> في وضع <b>Access Point</b> بـ SSID محدد، يستمع على <b>المنفذ 80</b>، يعالج GET و POST، ويقدم صفحات HTML مخزنة في Flash (إعداد الجهاز، حالته، وظائف التطبيق).</li>
 <li><b>Smart Plug:</b> TIVA يقيس استهلاك الطاقة لحِمل واحد، <bdi>CC3100</bdi> يرسل البيانات للسحابة عبر <bdi>Wi-Fi</bdi>، و<b>مرحّل الحالة الصلبة (Solid state relay)</b> يقطع الحِمل حسب الاستهلاك؛ التحكم عن بعد من Android والسحابة.</li></ul>
 <div class="note"><b>Station مقابل Access Point:</b> كل عقدة متصلة لاسلكياً = <b>Station (STA)</b>. نقطة الوصول (AP) هي المحطة القاعدية للشبكة، والعملاء أي جهاز آخر (حاسوب، هاتف).</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 9</b><span class="vt">Wi-Fi ووحدة CC3100</span></div><video controls preload="none" playsinline poster="videos4/part9.jpg" src="videos4/part9.mp4"></video></div>
 </section>
 
 <section class="card"><h2>ورقة المراجعة السريعة</h2>

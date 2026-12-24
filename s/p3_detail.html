@@ -5,6 +5,7 @@
 :root{--ink:#172033;--muted:#64748b;--bg:#f3f6fb;--card:#fff;--blue:#3157c8;--green:#21845b;--orange:#c87521;--red:#c44747;--line:#dce4ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.85}header{background:linear-gradient(125deg,#15254a,#344fa6 60%,#087f8c);color:white;padding:36px 20px;text-align:center}header h1{font-size:clamp(25px,4vw,39px);margin:0}header p{margin:5px;color:#e0eaff}.tag{display:inline-block;border:1px solid #ffffff70;border-radius:25px;padding:3px 13px;font-size:13px}main{max-width:1050px;margin:24px auto;padding:0 16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:17px 0;box-shadow:0 5px 18px #2538580a}h2{font-size:23px;margin:0 0 12px;color:#243d83;border-bottom:2px solid #e7edfa;padding-bottom:8px}h3{font-size:18px;margin:18px 0 8px;color:#245e79}.en{direction:ltr;unicode-bidi:embed;display:inline-block;color:#3655a6;font-weight:bold}.lead{font-size:17px;color:#334155}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}.mini{background:#f7f9fd;border:1px solid var(--line);padding:13px;border-radius:12px}.mini b{color:#29499a}.note,.warn,.good{padding:12px 15px;border-radius:9px;margin:13px 0}.note{background:#eef5ff;border-right:4px solid var(--blue)}.warn{background:#fff6ed;border-right:4px solid var(--orange)}.good{background:#effaf4;border-right:4px solid var(--green)}.flow{display:flex;align-items:stretch;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}.node{background:#edf2ff;border:1px solid #b9c8f4;border-radius:11px;padding:11px;text-align:center;min-width:125px;flex:1}.node strong{display:block;color:#2848a0}.arrow{align-self:center;color:#7585aa;font-size:22px}svg{max-width:100%;height:auto;display:block;margin:12px auto;direction:ltr;unicode-bidi:isolate}.caption{text-align:center;color:var(--muted);font-size:13px}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:9px;text-align:right;vertical-align:top}th{background:#eaf0ff;color:#263f86}tr:nth-child(even) td{background:#fafcff}ul,ol{padding-right:24px}li{margin:5px 0}footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}@media(max-width:600px){.card{padding:16px}table{font-size:12px}th,td{padding:6px}}@media print{body{background:white}.card{box-shadow:none;break-inside:avoid}header{print-color-adjust:exact}.note,.warn,.good,th{print-color-adjust:exact}}
 
 bdi{white-space:nowrap}
+.vid{margin:18px 0 8px;padding:12px;border-radius:16px;background:linear-gradient(90deg,#fff1f1,#fff);border:1px solid #f3b4b4;border-right:5px solid #e62117}.vid .vh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;color:#7a1010}.vid .play{width:34px;height:34px;border-radius:50%;background:#e62117;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px}.vid .vt{color:#555;font-size:.92em}.vid video{display:block;width:100%;max-width:360px;aspect-ratio:9/16;margin:0 auto;border-radius:12px;background:#000}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3157c8"/></marker>
@@ -50,6 +51,7 @@ bdi{white-space:nowrap}
 <div class="good"><b>أرقام واقعية (من مخبر <bdi>ESP-NOW)</bdi>:</b> البلورات لها تفاوت تردد بعشرات <b>أجزاء من المليون (ppm)</b>، أي انحراف عشرات الميكروثواني كل ثانية، أي <b>عدة ثوانٍ في اليوم</b>. دون تصحيح، عقدتان متطابقتان اسمياً تتباعدان باستمرار.</div>
 <h3>لماذا نزامن الساعات؟</h3>
 <p>الأنظمة المدمجة الموزعة تحتاج <b>مفهوماً مشتركاً للوقت</b>: أخذ عينات متزامن في شبكات الحساسات، ختم زمني متسق للأحداث للدمج لاحقاً، الوصول للوسط بتقسيم الزمن (TDMA)، وتشغيل منسَّق.</p>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 1</b><span class="vt">الساعات المحلية: Offset و Drift</span></div><video controls preload="none" playsinline poster="videos3/part1.jpg" src="videos3/part1.mp4"></video></div>
 </section>
 
 <section class="card"><h2>2. مزامنة الساعات — Clock Synchronization</h2>
@@ -83,6 +85,7 @@ bdi{white-space:nowrap}
 <div class="good"><b>لماذا تنجح؟</b> كل فرق من الفرقين <span class="en">(T2−T1)</span> و <span class="en">(T3−T4)</span> فيه الإزاحة زائد أو ناقص تأخير الطريق. عند جمعهما والقسمة على 2 <b>يُلغى التأخير</b> إذا كان الطريقان متساويين. ولأن <span class="en">T3−T2</span> يُطرح من δ، فـ <b>زمن معالجة الخادم لا يفسد التقدير</b>.</div>
 <div class="warn"><b>قواعد التنفيذ:</b> استعمل <b>طوابع محلية خام</b> للقياسات الأربعة (لا الوقت المصحح). التقط الطوابع أقرب ما يمكن لعمليات الإرسال والاستقبال. زامن كل 10 ثوانٍ في التشغيل العادي. نفّذ <b>معرّفات للطلبات</b>، <b>مهلات</b> للرد، وارفض الردود غير المتسقة.</div>
 
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 2</b><span class="vt">المزامنة البسيطة ورباعية الطوابع</span></div><video controls preload="none" playsinline poster="videos3/part2.jpg" src="videos3/part2.mp4"></video></div>
 <h3>التمرين العددي — مع خطوات الحل</h3>
 <p><b>المعطيات:</b> <span class="en">T1 = 1000</span>، <span class="en">T2 = 1150</span>، <span class="en">T3 = 1170</span>، <span class="en">T4 = 1100</span> (ms). المطلوب: θ و δ و P و D.</p>
 <table><tr><th>الخطوة</th><th>الصيغة</th><th>التعويض</th><th>النتيجة</th></tr>
@@ -94,6 +97,7 @@ bdi{white-space:nowrap}
 <tr><td>6. التأخير δ</td><td dir="ltr" style="text-align:right"><span class="en">100 − 20</span></td><td>—</td><td dir="ltr" style="text-align:right"><b>80 ms</b></td></tr>
 <tr><td>7. أحادي الاتجاه D</td><td dir="ltr" style="text-align:right"><span class="en">δ / 2</span></td><td dir="ltr" style="text-align:right"><span class="en">80 / 2</span></td><td dir="ltr" style="text-align:right"><b>40 ms</b></td></tr></table>
 <div class="good"><b>تحقق:</b> ساعة A متقدمة على B بـ 110 ms. الطلب: B أرسل عند 1000 (على ساعة <bdi>A = 1110)</bdi>، وصل بعد 40 ms ← 1150 على ساعة A ✓. الرد: A أرسل عند 1170 (على ساعة <bdi>B = 1060)</bdi>، وصل بعد 40 ms ← 1100 على ساعة B ✓.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 3</b><span class="vt">التمرين العددي خطوة خطوة</span></div><video controls preload="none" playsinline poster="videos3/part3.jpg" src="videos3/part3.mp4"></video></div>
 </section>
 
 <section class="card"><h2>3. أحداث موزعة متزامنة — Synchronized Distributed Events</h2>
@@ -126,6 +130,7 @@ bdi{white-space:nowrap}
 <b>كيف تعوّض الطريقة رباعية الطوابع معالجة الخادم؟</b> بطرح <span class="en">P = T3 − T2</span> من الزمن الكلي، فلا يُحسب كأنه تأخير شبكة.<br>
 <b>أثر التأخيرات غير المتناظرة؟</b> الصيغة تفترض ذهاباً = إياباً. إذا اختلفا، يظهر خطأ في θ يساوي <b>نصف فرق التأخيرين</b>، ولا يمكن كشفه من الطوابع الأربعة وحدها.<br>
 <b>الدقة (Precision) مقابل الصحة (Accuracy):</b> Precision = تكرارية النتائج (انحراف معياري صغير)؛ Accuracy = القرب من القيمة الحقيقية. نتائج متقاربة جداً قد تكون كلها خاطئة بنفس الانحياز (مثل التأخير غير المتناظر).</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 4</b><span class="vt">الأحداث المتزامنة وأثر الحمل</span></div><video controls preload="none" playsinline poster="videos3/part4.jpg" src="videos3/part4.mp4"></video></div>
 </section>
 
 <section class="card"><h2>5. أمن مزامنة الساعات — Security of Clock Synchronization</h2>
@@ -156,6 +161,7 @@ bdi{white-space:nowrap}
 <tr><td>Delay attack (هجوم التأخير)</td><td>تصفية RTT وقياسات متكررة (<b>تخفيف جزئي</b>)</td></tr>
 <tr><td>Denial of service (حجب الخدمة)</td><td>تحديد المعدل + المهلات</td></tr></table>
 <div class="note"><b>سؤال التمرين 8:</b> هل يمكن لتأخير رد مُصادق عليه، <b>دون تعديله</b>، أن يحرّف المزامنة؟<br><b>الجواب:</b> نعم. المهاجم يحجز الرد ثم يمرره متأخراً (في اتجاه واحد فقط)، فيصبح الطريقان غير متناظرين، وصيغة θ تفترض التناظر، فتنحرف الإزاحة بنصف التأخير المضاف. MAC يبقى صحيحاً لأن المحتوى لم يتغير. إذن <b>المصادقة تحمي سلامة المحتوى وأصله، لا توقيت وصوله</b>؛ ولهذا التخفيف جزئي فقط (رفض العينات ذات RTT الكبير، أخذ عدة قياسات).</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 5</b><span class="vt">أمن مزامنة الساعات</span></div><video controls preload="none" playsinline poster="videos3/part5.jpg" src="videos3/part5.mp4"></video></div>
 </section>
 
 <section class="card"><h2>6. تقييم الأداء والتسليم — Performance Evaluation</h2>
@@ -210,6 +216,7 @@ bdi{white-space:nowrap}
 <tr><td>النبضات غير متحاذية</td><td>Slave يستعمل المؤقت <b>المحلي</b> بدل <span class="en">get_synced_time_us()</span></td></tr>
 <tr><td>نوع غير معروف عند البناء</td><td>مكوّن <bdi>esp-now</bdi> مفقود أو قديم ← حدّث التبعية و <span class="en">idf.py fullclean</span></td></tr></table>
 <p><b>معايير التقييم:</b> نشر Master و <bdi>Slave 20</bdi>% · جودة الكود 15% · جودة القياسات 25% · عمق التحليل 25% · بنية التقرير 15%.</p>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 6</b><span class="vt">التقييم ومخبر ESP-NOW</span></div><video controls preload="none" playsinline poster="videos3/part6.jpg" src="videos3/part6.mp4"></video></div>
 </section>
 
 <section class="card"><h2>ورقة المراجعة السريعة</h2>

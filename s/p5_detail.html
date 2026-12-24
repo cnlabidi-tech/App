@@ -5,6 +5,7 @@
 :root{--ink:#172033;--muted:#64748b;--bg:#f3f6fb;--card:#fff;--blue:#3157c8;--green:#21845b;--orange:#c87521;--red:#c44747;--line:#dce4ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.85}header{background:linear-gradient(125deg,#15254a,#344fa6 60%,#087f8c);color:white;padding:36px 20px;text-align:center}header h1{font-size:clamp(25px,4vw,39px);margin:0}header p{margin:5px;color:#e0eaff}.tag{display:inline-block;border:1px solid #ffffff70;border-radius:25px;padding:3px 13px;font-size:13px}main{max-width:1050px;margin:24px auto;padding:0 16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:17px 0;box-shadow:0 5px 18px #2538580a}h2{font-size:23px;margin:0 0 12px;color:#243d83;border-bottom:2px solid #e7edfa;padding-bottom:8px}h3{font-size:18px;margin:18px 0 8px;color:#245e79}.en{direction:ltr;unicode-bidi:embed;display:inline-block;color:#3655a6;font-weight:bold}.lead{font-size:17px;color:#334155}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}.mini{background:#f7f9fd;border:1px solid var(--line);padding:13px;border-radius:12px}.mini b{color:#29499a}.note,.warn,.good{padding:12px 15px;border-radius:9px;margin:13px 0}.note{background:#eef5ff;border-right:4px solid var(--blue)}.warn{background:#fff6ed;border-right:4px solid var(--orange)}.good{background:#effaf4;border-right:4px solid var(--green)}.flow{display:flex;align-items:stretch;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}.node{background:#edf2ff;border:1px solid #b9c8f4;border-radius:11px;padding:11px;text-align:center;min-width:125px;flex:1}.node strong{display:block;color:#2848a0}.arrow{align-self:center;color:#7585aa;font-size:22px}svg{max-width:100%;height:auto;display:block;margin:12px auto;direction:ltr;unicode-bidi:isolate}.caption{text-align:center;color:var(--muted);font-size:13px}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:9px;text-align:right;vertical-align:top}th{background:#eaf0ff;color:#263f86}tr:nth-child(even) td{background:#fafcff}ul,ol{padding-right:24px}li{margin:5px 0}footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}@media(max-width:600px){.card{padding:16px}table{font-size:12px}th,td{padding:6px}}@media print{body{background:white}.card{box-shadow:none;break-inside:avoid}header{print-color-adjust:exact}.note,.warn,.good,th{print-color-adjust:exact}}
 
 bdi{white-space:nowrap}
+.vid{margin:18px 0 8px;padding:12px;border-radius:16px;background:linear-gradient(90deg,#fff1f1,#fff);border:1px solid #f3b4b4;border-right:5px solid #e62117}.vid .vh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;color:#7a1010}.vid .play{width:34px;height:34px;border-radius:50%;background:#e62117;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px}.vid .vt{color:#555;font-size:.92em}.vid video{display:block;width:100%;max-width:360px;aspect-ratio:9/16;margin:0 auto;border-radius:12px;background:#000}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3157c8"/></marker>
@@ -73,6 +74,7 @@ bdi{white-space:nowrap}
 <g font-size="12" text-anchor="middle"><text x="330" y="44" fill="#a85e17">1. advertising frames on advertisement channels</text><text x="330" y="100" fill="#243d83">2. master scans channels, finds slave, connects</text><text x="330" y="120" fill="#334155">3. data frames, then back to sleep</text></g></svg>
 <p><b>BLE (Bluetooth Low Energy):</b> بروتوكول بطبقتي PHY و MAC للأجهزة قليلة الطاقة وقليلة البيانات. يبقى <b>نائماً</b> إلا عند بدء الاتصال ونقل البيانات ← يوفّر البطارية. معماريته <b>سيد/تابع</b>، وله نوعان من الإطارات: <b>إطارات الإعلان (Advertising)</b> و<b>إطارات البيانات (Data)</b>.</p>
 
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 1</b><span class="vt">WirelessHART و Bluetooth و BLE</span></div><video controls preload="none" playsinline poster="videos5/part1.jpg" src="videos5/part1.mp4"></video></div>
 <h3>1.3 بروتوكول <bdi>Z-Wave</bdi></h3>
 <p>بروتوكول لاسلكي للرسائل الصغيرة في <b>أتمتة المنزل</b>، على شبكة شبكية (Mesh) بمتحكم رئيسي ومتحكمات ثانوية.</p>
 <table><tr><th>الخاصية</th><th>القيمة</th></tr>
@@ -127,6 +129,7 @@ bdi{white-space:nowrap}
 <tr><td dir="ltr" style="text-align:right"><b><bdi>DASH7</bdi></b></td><td dir="ltr" style="text-align:right"><bdi dir="ltr">433/868/916 MHz</bdi></td><td dir="ltr" style="text-align:right"><bdi dir="ltr">100–500 m</bdi></td><td>رسائل قصيرة</td></tr>
 <tr><td dir="ltr" style="text-align:right"><b>LoRaWAN</b></td><td>متنوع</td><td dir="ltr" style="text-align:right"><bdi dir="ltr">2–15 km</bdi></td><td dir="ltr" style="text-align:right"><bdi dir="ltr">0.3–50 kbps</bdi></td></tr></table>
 <div class="note"><b>فكّر:</b> حساس رطوبة في حقل نخيل بعيد <bdi dir="ltr">8 km</bdi> عن البوابة، يرسل قراءة كل ساعة. أي بروتوكول؟<br><b>الجواب:</b> <b>LoRaWAN</b>: المدى الطويل وطاقة قليلة جداً، والسرعة المنخفضة لا تهم لأن القراءة صغيرة. Bluetooth و ZigBee مداهما أقصر بكثير.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 2</b><span class="vt">Z-Wave و ZigBee و LoRaWAN و DASH7</span></div><video controls preload="none" playsinline poster="videos5/part2.jpg" src="videos5/part2.mp4"></video></div>
 </section>
 
 <section class="card"><h2>2. عنونة IP — <bdi>IPv4</bdi> و <bdi>IPv6</bdi></h2>
@@ -176,6 +179,7 @@ bdi{white-space:nowrap}
 <tr><td dir="ltr" style="text-align:right">Checksum</td><td>موجود</td><td>غير موجود</td></tr>
 <tr><td>الإرسال</td><td dir="ltr" style="text-align:right">Broadcast</td><td dir="ltr" style="text-align:right">Multicast</td></tr>
 <tr><td>عدد الثُمانيات</td><td dir="ltr" style="text-align:right">4</td><td>16 (8 حقول × 2)</td></tr></table>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 3</b><span class="vt">عنونة IPv4 و IPv6</span></div><video controls preload="none" playsinline poster="videos5/part3.jpg" src="videos5/part3.mp4"></video></div>
 </section>
 
 <section class="card"><h2>3. التغليف: 6LoWPAN و 6TiSCH</h2>
@@ -194,6 +198,7 @@ bdi{white-space:nowrap}
 <h3>3.2 بروتوكول 6TiSCH</h3>
 <p>مجموعة عمل في <b>IETF</b> وحّدت بروتوكولات لشبكات <bdi>IPv6</bdi> صناعية قليلة الطاقة، فوق نمط <b>TSCH</b> (Time Slotted Channel Hopping: فترات زمنية + قفز بين القنوات) من <b><bdi>IEEE 802.15.4e</bdi></b>. هو "الغراء" بين شبكات TSCH و 6LoWPAN، وحسّن ضغط الترويسات، والتغليف <bdi>IP-in-IP</bdi>، واكتشاف الجيران في 6LoWPAN، والتوجيه، وإدارة الأمن.</p>
 <div class="good"><b>الربط بين الدرسين:</b> TSCH يشبه فكرة WirelessHART تماماً: <b>فترات زمنية</b> (مثل TDMA) + <b>قفز ترددي</b> (مثل FHSS). 6TiSCH يضيف فوقها <bdi>IPv6</bdi>.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 4</b><span class="vt">التغليف: 6LoWPAN و 6TiSCH</span></div><video controls preload="none" playsinline poster="videos5/part4.jpg" src="videos5/part4.mp4"></video></div>
 </section>
 
 <section class="card"><h2>4. بروتوكولات الدعم: ND و DHCP و ICMP</h2>
@@ -218,6 +223,7 @@ bdi{white-space:nowrap}
 <p><b>عمليات ND التسع:</b> اكتشاف الموجّه، اكتشاف البادئة، اكتشاف المعاملات (MTU، Hop limit)، الإعداد الآلي للعنوان، تحليل العنوان (<bdi>IPv6</bdi> ← عنوان الربط)، تحديد القفزة التالية، كشف عدم وصول الجار، <b>كشف العنوان المكرر (DAD)</b>، وظيفة إعادة التوجيه.</p>
 <div class="note"><b>تحديد القفزة التالية:</b> إذا كانت الوجهة في نفس الرابط ← القفزة التالية هي الوجهة نفسها. وإلا ← القفزة التالية هي الموجّه الافتراضي.</div>
 
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 5</b><span class="vt">اكتشاف الجيران ND</span></div><video controls preload="none" playsinline poster="videos5/part5.jpg" src="videos5/part5.mp4"></video></div>
 <h3>4.2 بروتوكول DHCP</h3>
 <p>بروتوكول من <b>طبقة التطبيق</b>، عميل/خادم فوق <b>UDP</b>، يوزّع العناوين من مجمّع (Pool). منفذ الخادم <b>67</b> ومنفذ العميل <b>68</b>. يعطي: قناع الشبكة (<bdi>Option 1)</bdi>، عنوان الموجّه (<bdi>Option 3)</bdi>، عنوان DNS (<bdi>Option 6)</bdi>، معرّف المورّد (<bdi>Option 43)</bdi>.</p>
 <svg viewBox="0 0 660 240" role="img" aria-label="عملية DORA في DHCP">
@@ -251,6 +257,7 @@ bdi{white-space:nowrap}
 <tr><td dir="ltr" style="text-align:right"><b>Time exceeded</b></td><td>حقل <b>TTL وصل إلى 0</b>، أو ضاعت أجزاء فحُذفت الأجزاء المحتجزة</td></tr>
 <tr><td dir="ltr" style="text-align:right"><b>Destination unreachable</b></td><td>الوجهة غير قابلة للوصول (عطل رابط، عتاد، منفذ)؛ قد يرسلها المضيف نفسه لا الموجّه فقط</td></tr>
 <tr><td dir="ltr" style="text-align:right"><b>Redirection</b></td><td>يوجد طريق أفضل: المضيف يرسل عبر <bdi>R1</bdi>، و <bdi>R1</bdi> يمرر إلى <bdi>R2</bdi>، والمضيف يصل <bdi>R2</bdi> مباشرة ← <bdi>R1</bdi> يخبره بالإرسال إلى <bdi>R2</bdi>. ترسلها البوابات فقط لا المضيفات</td></tr></table>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 6</b><span class="vt">DHCP و ICMP</span></div><video controls preload="none" playsinline poster="videos5/part6.jpg" src="videos5/part6.mp4"></video></div>
 </section>
 
 <section class="card"><h2>5. بروتوكولات التوجيه: RPL و CORPL و CARP</h2>
@@ -280,6 +287,7 @@ bdi{white-space:nowrap}
 <tr><td>البيئة</td><td>LLN (منزل، مدينة)</td><td>شبكات إدراكية</td><td>تحت الماء</td></tr>
 <tr><td>البنية</td><td>DODAG، طريق واحد للجذر</td><td>DODAG + مجموعة مُمرِّرين</td><td>موزّع</td></tr>
 <tr><td>الميزة</td><td>معيار IETF</td><td>تمرير انتهازي</td><td>حزم خفيفة، واعٍ بالقناة</td></tr></table>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 7</b><span class="vt">التوجيه: RPL و CORPL و CARP</span></div><video controls preload="none" playsinline poster="videos5/part7.jpg" src="videos5/part7.mp4"></video></div>
 </section>
 
 <section class="card"><h2>ورقة المراجعة السريعة</h2>
