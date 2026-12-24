@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ملخص الجزء 1 | Introduction to IoT Applications</title>
+<style>
+
+:root{--ink:#172033;--muted:#64748b;--bg:#f3f6fb;--card:#fff;--blue:#3157c8;--green:#21845b;--orange:#c87521;--red:#c44747;--line:#dce4ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.85}header{background:linear-gradient(125deg,#15254a,#344fa6 60%,#087f8c);color:white;padding:36px 20px;text-align:center}header h1{font-size:clamp(25px,4vw,39px);margin:0}header p{margin:5px;color:#e0eaff}.tag{display:inline-block;border:1px solid #ffffff70;border-radius:25px;padding:3px 13px;font-size:13px}main{max-width:1050px;margin:24px auto;padding:0 16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:17px 0;box-shadow:0 5px 18px #2538580a}h2{font-size:23px;margin:0 0 12px;color:#243d83;border-bottom:2px solid #e7edfa;padding-bottom:8px}h3{font-size:18px;margin:18px 0 8px;color:#245e79}.en{direction:ltr;unicode-bidi:embed;display:inline-block;color:#3655a6;font-weight:bold}.lead{font-size:17px;color:#334155}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}.mini{background:#f7f9fd;border:1px solid var(--line);padding:13px;border-radius:12px}.mini b{color:#29499a}.note,.warn,.good{padding:12px 15px;border-radius:9px;margin:13px 0}.note{background:#eef5ff;border-right:4px solid var(--blue)}.warn{background:#fff6ed;border-right:4px solid var(--orange)}.good{background:#effaf4;border-right:4px solid var(--green)}.flow{display:flex;align-items:stretch;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}.node{background:#edf2ff;border:1px solid #b9c8f4;border-radius:11px;padding:11px;text-align:center;min-width:125px;flex:1}.node strong{display:block;color:#2848a0}.arrow{align-self:center;color:#7585aa;font-size:22px}svg{max-width:100%;height:auto;display:block;margin:12px auto;direction:ltr;unicode-bidi:isolate}.caption{text-align:center;color:var(--muted);font-size:13px}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:9px;text-align:right;vertical-align:top}th{background:#eaf0ff;color:#263f86}tr:nth-child(even) td{background:#fafcff}ul,ol{padding-right:24px}li{margin:5px 0}footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}@media(max-width:600px){.card{padding:16px}table{font-size:12px}th,td{padding:6px}}@media print{body{background:white}.card{box-shadow:none;break-inside:avoid}header{print-color-adjust:exact}.note,.warn,.good,th{print-color-adjust:exact}}
+
+bdi{white-space:nowrap}
+.vid{margin:18px 0 8px;padding:12px;border-radius:16px;background:linear-gradient(90deg,#fff1f1,#fff);border:1px solid #f3b4b4;border-right:5px solid #e62117}.vid .vh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;color:#7a1010}.vid .play{width:34px;height:34px;border-radius:50%;background:#e62117;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px}.vid .vt{color:#555;font-size:.92em}.vid video{display:block;width:100%;max-width:360px;aspect-ratio:9/16;margin:0 auto;border-radius:12px;background:#000}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3157c8"/></marker>
+<marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c44747"/></marker>
+<marker id="mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c87521"/></marker>
+<marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#21845b"/></marker>
+</defs></svg><header><h1>الجزء 1: مدخل إلى تطبيقات إنترنت الأشياء</h1><p>IoT Application Development and Deployment — <bdi>Chapter 1</bdi>: Introduction to IoT Applications</p><span class="tag"><bdi>Master 2</bdi> · Prof. Abdelkader Laouid · ملخص للفهم مع المخططات</span></header><main>
+
+<section class="card"><h2>خريطة الفصل — Big Picture</h2>
+<p class="lead">الفصل الأول هو الوحيد المكتوب في مذكرة المقياس حتى الآن (الفصول 2 إلى 10 عناوين فقط). يجيب عن ثلاثة أسئلة:</p>
+<div class="grid">
+<div class="mini"><b>1 · ما هو IoT؟</b><br>التعريف، مكونات التطبيق، الخصائص والتحديات.</div>
+<div class="mini"><b>2 · كيف يُبنى؟</b><br>المعمارية ذات الطبقات الخمس + مثال البيت الزجاجي + مخبر <bdi>BME280</bdi>.</div>
+<div class="mini"><b>3 · أين يُستعمل؟</b><br>خمسة مجالات تطبيق + قائمة تحليل حالة استعمال.</div>
+</div>
+<div class="note"><b>تقييم المقياس:</b> الواجبات 20% · المشروع 30% · الامتحان النهائي 50%.</div>
+</section>
+
+<section class="card"><h2>1. تعريف إنترنت الأشياء — Definition of IoT</h2>
+<p><b>إنترنت الأشياء (IoT):</b> أنظمة تُجهَّز فيها أشياء مادية ("things") بقدرات <b>الاستشعار والحوسبة والاتصال</b>، فتجمع بيانات من بيئتها، وتتبادل المعلومات عبر الشبكات، وتُطلق أفعالاً.</p>
+<h3>مكونات تطبيق IoT الأربعة</h3>
+<svg viewBox="0 0 660 150" role="img" aria-label="مكونات تطبيق إنترنت الأشياء">
+<g font-size="13" text-anchor="middle">
+<rect x="5" y="20" width="150" height="80" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="80" y="45" fill="#243d83" font-weight="bold">Connected devices</text><text x="80" y="66" fill="#334155" font-size="12">sensors (measure)</text><text x="80" y="84" fill="#334155" font-size="12">actuators (act)</text>
+<rect x="172" y="20" width="150" height="80" rx="10" fill="#effaf4" stroke="#21845b"/><text x="247" y="45" fill="#176746" font-weight="bold">Communication</text><text x="247" y="66" fill="#334155" font-size="12">short / long range</text><text x="247" y="84" fill="#334155" font-size="12">networking</text>
+<rect x="339" y="20" width="150" height="80" rx="10" fill="#fff5e9" stroke="#c87521"/><text x="414" y="45" fill="#a85e17" font-weight="bold">Data processing</text><text x="414" y="66" fill="#334155" font-size="12">filter · analytics</text><text x="414" y="84" fill="#334155" font-size="12">edge and/or cloud</text>
+<rect x="506" y="20" width="149" height="80" rx="10" fill="#fff0ed" stroke="#c44747"/><text x="580" y="45" fill="#a93434" font-weight="bold">User interaction</text><text x="580" y="66" fill="#334155" font-size="12">dashboards · apps</text><text x="580" y="84" fill="#334155" font-size="12">alerts · rules</text></g>
+<g stroke="#3157c8" stroke-width="1.8"><line x1="157" y1="60" x2="168" y2="60" marker-end="url(#mb)"/><line x1="324" y1="60" x2="335" y2="60" marker-end="url(#mb)"/><line x1="491" y1="60" x2="502" y2="60" marker-end="url(#mb)"/></g>
+<text x="330" y="132" font-size="13" fill="#243d83" text-anchor="middle" font-weight="bold">observation → understanding → intervention (closing the loop)</text></svg>
+<div class="good"><b>متى يكون IoT مفيداً؟</b> عندما <b>يُغلق الحلقة</b> بين الملاحظة (جمع البيانات) والفهم (التحليل) والتدخل (التحكم)، فتصبح الخدمات أكثر أماناً وكفاءة واستجابة.</div>
+<h3>الخصائص والتحديات الأساسية — Key Characteristics and Challenges</h3>
+<table><tr><th>الخاصية</th><th>المعنى</th></tr>
+<tr><td><b>Scale</b> (الحجم)</td><td>أعداد كبيرة من الأجهزة وكميات بيانات ضخمة</td></tr>
+<tr><td><b>Heterogeneity</b> (عدم التجانس)</td><td>عتاد وبروتوكولات وصيغ بيانات مختلفة</td></tr>
+<tr><td><b>Constraints</b> (القيود)</td><td>طاقة وحوسبة وذاكرة وعرض نطاق محدودة</td></tr>
+<tr><td><b>Security and privacy</b> (الأمن والخصوصية)</td><td>التهديدات تمتد عبر الأجهزة والشبكات وخدمات الخلفية</td></tr>
+<tr><td><b>Operational lifecycle</b> (دورة الحياة التشغيلية)</td><td>الأجهزة يجب أن تُزوَّد، تُراقَب، تُحدَّث، ثم تُسحب من الخدمة</td></tr></table>
+<div class="note"><b>فكّر:</b> لماذا "دورة الحياة التشغيلية" تحدٍّ خاص بـ IoT أكثر من حاسوب عادي؟<br><b>الجواب:</b> لأن الأجهزة كثيرة جداً، موزعة في الميدان، وغالباً بلا شاشة ولا مستخدم أمامها. تحديث برنامج آلاف الحساسات أو سحبها من الخدمة بأمان يحتاج آليات عن بعد (مثل التحديث عبر الهواء OTA)، لا تدخلاً يدوياً جهازاً جهازاً.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 1</b><span class="vt">تعريف IoT ومكوناته وتحدياته</span></div><video controls preload="none" playsinline poster="videos1/part1.jpg" src="videos1/part1.mp4"></video></div>
+</section>
+
+<section class="card"><h2>2. المعمارية النموذجية لتطبيق IoT — Typical Architecture</h2>
+<p>نظام IoT يقوم على ثلاث وظائف أساسية: <b>استشعار</b> العالم الفيزيائي، <b>نقل</b> المعلومات، و<b>تقديم</b> تطبيق مفيد. ومعظم التطبيقات تتبع معمارية طبقات:</p>
+<svg viewBox="0 0 660 300" role="img" aria-label="الطبقات الخمس لمعمارية إنترنت الأشياء">
+<g font-size="13" text-anchor="middle">
+<rect x="80" y="8" width="440" height="44" rx="10" fill="#c44747"/><text x="300" y="28" fill="#fff" font-weight="bold">5) Application layer</text><text x="300" y="44" fill="#ffe4e1" font-size="11.5">dashboards · mobile apps · alerts · workflows</text>
+<rect x="80" y="62" width="440" height="44" rx="10" fill="#c87521"/><text x="300" y="82" fill="#fff" font-weight="bold">4) Cloud / back-end layer</text><text x="300" y="98" fill="#fff3e0" font-size="11.5">device management · data · analytics/AI · integration</text>
+<rect x="80" y="116" width="440" height="44" rx="10" fill="#d9a441"/><text x="300" y="136" fill="#fff" font-weight="bold">3) Edge / gateway layer (optional)</text><text x="300" y="152" fill="#fff" font-size="11.5">aggregate · translate protocols · near-device logic</text>
+<rect x="80" y="170" width="440" height="44" rx="10" fill="#21845b"/><text x="300" y="190" fill="#fff" font-weight="bold">2) Connectivity (network) layer</text><text x="300" y="206" fill="#d1fae5" font-size="11.5">link/PHY · networking · MQTT/CoAP · security</text>
+<rect x="80" y="224" width="440" height="44" rx="10" fill="#243d83"/><text x="300" y="244" fill="#fff" font-weight="bold">1) Device (perception) layer</text><text x="300" y="260" fill="#dbe4ff" font-size="11.5">sensing · identification · local processing · actuation</text>
+<rect x="540" y="8" width="115" height="260" rx="10" fill="#f7f9fd" stroke="#9aa3b5" stroke-dasharray="5 4"/><text x="597" y="120" fill="#334155" font-weight="bold" font-size="12">Cross-cutting</text><text x="597" y="140" fill="#64748b" font-size="11">security</text><text x="597" y="156" fill="#64748b" font-size="11">reliability</text><text x="597" y="172" fill="#64748b" font-size="11">observability</text><text x="597" y="188" fill="#64748b" font-size="11">safety</text>
+<text x="40" y="250" fill="#243d83" font-size="11.5" font-weight="bold">physical</text><text x="40" y="34" fill="#a93434" font-size="11.5" font-weight="bold">user</text></g>
+<line x1="40" y1="236" x2="40" y2="46" stroke="#3157c8" stroke-width="2" marker-end="url(#mb)"/>
+<text x="330" y="292" font-size="12.5" fill="#64748b" text-anchor="middle">data goes up; commands and configuration come back down</text></svg>
+
+<h3>2.1 طبقة الجهاز (الإدراك) — Device (Perception) Layer</h3>
+<p>تحوّل ظواهر العالم الفيزيائي إلى معلومات رقمية، والأوامر الرقمية إلى أفعال فيزيائية. وظائفها الأربع الأساسية:</p>
+<table><tr><th>الوظيفة</th><th>المعنى</th><th>أمثلة</th></tr>
+<tr><td><b>Sensing</b> (الاستشعار)</td><td>قياس كميات فيزيائية</td><td>حرارة، ضغط، رطوبة، ضوء، حركة، صوت، غاز، موقع</td></tr>
+<tr><td><b>Identification</b> (التعريف)</td><td>تعريف الأشياء أو الأجهزة</td><td>RFID، NFC، رموز QR، معرّفات الأجهزة</td></tr>
+<tr><td><b>Local processing</b> (المعالجة المحلية)</td><td>تصفية، تحويل، تجميع، معالجة أولية للقياسات الخام</td><td>حساب المتوسط</td></tr>
+<tr><td><b>Actuation</b> (التشغيل)</td><td>تنفيذ فعل فيزيائي استجابةً لأمر</td><td>مروحة، مضخة ري</td></tr></table>
+
+<h3>مثال البيت الزجاجي: عقدة حساس ذكية</h3>
+<p>حساس <b><bdi>BME280</bdi></b> (حساس بيئي رقمي يقيس <b>الحرارة والرطوبة والضغط الجوي</b>) موصول بمتحكم <b><bdi>ESP32</bdi></b> الذي يقوم بالمعالجة المحلية وإرسال البيانات إلى الشبكة.</p>
+<svg viewBox="0 0 660 130" role="img" aria-label="معمارية عقدة الحساس">
+<g font-size="12.5" text-anchor="middle">
+<rect x="2" y="30" width="120" height="58" rx="10" fill="#effaf4" stroke="#21845b"/><text x="62" y="54" fill="#176746" font-weight="bold">Physical env.</text><text x="62" y="72" fill="#334155" font-size="11">temp · hum · press</text>
+<rect x="152" y="30" width="110" height="58" rx="10" fill="#243d83"/><text x="207" y="54" fill="#fff" font-weight="bold">BME280</text><text x="207" y="72" fill="#dbe4ff" font-size="11">sense · ADC · calib.</text>
+<rect x="320" y="30" width="110" height="58" rx="10" fill="#c87521"/><text x="375" y="54" fill="#fff" font-weight="bold">ESP32 MCU</text><text x="375" y="72" fill="#fff3e0" font-size="11">filter · threshold</text>
+<rect x="488" y="30" width="168" height="58" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="572" y="54" fill="#243d83" font-weight="bold">Network layer</text><text x="572" y="72" fill="#334155" font-size="11">Wi-Fi / BLE</text>
+<text x="290" y="22" fill="#a85e17" font-size="11.5">I2C / SPI</text><text x="459" y="22" fill="#21845b" font-size="11.5">Wi-Fi / BLE</text><text x="137" y="22" fill="#21845b" font-size="11.5">physical</text></g>
+<g stroke="#3157c8" stroke-width="1.8"><line x1="124" y1="59" x2="148" y2="59" marker-end="url(#mb)"/><line x1="264" y1="59" x2="316" y2="59" marker-end="url(#mb)"/><line x1="432" y1="59" x2="484" y2="59" marker-end="url(#mb)"/></g>
+<text x="330" y="118" font-size="12" fill="#64748b" text-anchor="middle">sensor = BME280 only · sensor node = BME280 + ESP32 + interface + processing + power</text></svg>
+<table><tr><th>الوظيفة</th><th>في مثال البيت الزجاجي</th></tr>
+<tr><td dir="ltr" style="text-align:right"><b>Sensing</b></td><td><bdi>BME280</bdi> يقيس الحرارة والرطوبة والضغط</td></tr>
+<tr><td><b>Signal conversion</b> (تحويل الإشارة)</td><td>الكميات الفيزيائية تتحول إلى إشارات كهربائية داخل الحساس</td></tr>
+<tr><td><b>ADC</b> (التحويل التماثلي الرقمي)</td><td>المحول الداخلي يحوّل الإشارات الكهربائية إلى قيم رقمية</td></tr>
+<tr><td><b>Calibration</b> (المعايرة)</td><td>معاملات معايرة المصنع تُطبَّق لتحسين الدقة</td></tr>
+<tr><td dir="ltr" style="text-align:right"><b>Local processing</b></td><td><bdi>ESP32</bdi> يصفّي أو يحسب المتوسط أو يحلل قبل الإرسال</td></tr>
+<tr><td dir="ltr" style="text-align:right"><b>Identification</b></td><td>للعقدة معرّف جهاز فريد</td></tr>
+<tr><td><b>Communication</b> (الاتصال)</td><td><bdi>ESP32</bdi> يرسل عبر <bdi>Wi-Fi</bdi> أو Bluetooth Low Energy</td></tr>
+<tr><td><b>Energy management</b> (إدارة الطاقة)</td><td><bdi>ESP32</bdi> يدخل وضع النوم العميق بين القياسات</td></tr>
+<tr><td><b>Decision making</b> (اتخاذ القرار)</td><td><bdi>ESP32</bdi> يكشف محلياً الظروف غير الطبيعية</td></tr>
+<tr><td dir="ltr" style="text-align:right"><b>Actuation</b></td><td><bdi>ESP32</bdi> يتحكم في مروحة أو مضخة ري</td></tr></table>
+
+<h3>الاستشعار وجمع البيانات — Sensing and Data Acquisition</h3>
+<svg viewBox="0 0 660 120" role="img" aria-label="سلسلة الاستشعار">
+<g font-size="11.5" text-anchor="middle">
+<rect x="2" y="30" width="88" height="56" rx="8" fill="#effaf4" stroke="#21845b"/><text x="46" y="54" fill="#176746" font-weight="bold">35 °C</text><text x="46" y="72" fill="#334155">physical</text>
+<rect x="100" y="30" width="88" height="56" rx="8" fill="#edf2ff" stroke="#3157c8"/><text x="144" y="54" fill="#243d83" font-weight="bold">sensing</text><text x="144" y="72" fill="#334155">element</text>
+<rect x="198" y="30" width="88" height="56" rx="8" fill="#edf2ff" stroke="#3157c8"/><text x="242" y="54" fill="#243d83" font-weight="bold">electrical</text><text x="242" y="72" fill="#334155">property change</text>
+<rect x="296" y="30" width="88" height="56" rx="8" fill="#edf2ff" stroke="#3157c8"/><text x="340" y="54" fill="#243d83" font-weight="bold">signal</text><text x="340" y="72" fill="#334155">conditioning</text>
+<rect x="394" y="30" width="78" height="56" rx="8" fill="#fff5e9" stroke="#c87521"/><text x="433" y="62" fill="#a85e17" font-weight="bold">ADC</text>
+<rect x="482" y="30" width="78" height="56" rx="8" fill="#fff5e9" stroke="#c87521"/><text x="521" y="54" fill="#a85e17" font-weight="bold">raw</text><text x="521" y="72" fill="#334155">digital</text>
+<rect x="570" y="30" width="88" height="56" rx="8" fill="#243d83"/><text x="614" y="54" fill="#fff" font-weight="bold">calibration</text><text x="614" y="72" fill="#dbe4ff">= 35.0 °C</text></g>
+<g stroke="#3157c8" stroke-width="1.6"><line x1="91" y1="58" x2="98" y2="58" marker-end="url(#mb)"/><line x1="189" y1="58" x2="196" y2="58" marker-end="url(#mb)"/><line x1="287" y1="58" x2="294" y2="58" marker-end="url(#mb)"/><line x1="385" y1="58" x2="392" y2="58" marker-end="url(#mb)"/><line x1="473" y1="58" x2="480" y2="58" marker-end="url(#mb)"/><line x1="561" y1="58" x2="568" y2="58" marker-end="url(#mb)"/></g>
+<text x="330" y="112" font-size="12" fill="#64748b" text-anchor="middle">then BME280 sends the digital value to the ESP32 over I2C or SPI</text></svg>
+
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 2</b><span class="vt">الطبقات الخمس وعقدة الحساس</span></div><video controls preload="none" playsinline poster="videos1/part2.jpg" src="videos1/part2.mp4"></video></div>
+<h3>المعالجة المحلية — Local Processing</h3>
+<p>العقدة ليست مضطرة لإرسال كل قياس خام. مثلاً خمسة قياسات متتالية: <span class="en">34.8, 35.1, 35.0, 34.9, 35.2</span></p>
+<div class="note" style="text-align:center;font-size:17px"><span class="en">T_avg = (34.8 + 35.1 + 35.0 + 34.9 + 35.2) / 5 = 175 / 5 = 35 °C</span></div>
+<p>فترسل قيمة واحدة بدل خمس، فيقلّ <b>عبء الاتصال</b> وحركة الشبكة واستهلاك الطاقة.</p>
+<h3>كشف العتبة — Threshold Detection</h3>
+<p>قرار محلي بسيط: <span class="en">If T &gt; 30 °C → high-temperature alert</span>. بدل الإرسال المستمر، يولّد الجهاز <b>حدثاً</b> فقط عند وقوع شرط مهم (مثلاً: <span class="en">ALERT: Temperature threshold exceeded · 31 °C</span>). مفيد جداً في الأنظمة محدودة الموارد.</p>
+<h3>إدارة الطاقة — Energy Management</h3>
+<svg viewBox="0 0 660 120" role="img" aria-label="دورة النوم العميق">
+<g font-size="12.5" text-anchor="middle" font-weight="bold">
+<rect x="5" y="40" width="110" height="40" rx="20" fill="#243d83"/><text x="60" y="65" fill="#fff">Deep Sleep</text>
+<rect x="135" y="40" width="95" height="40" rx="8" fill="#edf2ff" stroke="#3157c8"/><text x="182" y="65" fill="#243d83">Wake Up</text>
+<rect x="250" y="40" width="105" height="40" rx="8" fill="#edf2ff" stroke="#3157c8"/><text x="302" y="65" fill="#243d83">Read Sensor</text>
+<rect x="375" y="40" width="115" height="40" rx="8" fill="#edf2ff" stroke="#3157c8"/><text x="432" y="65" fill="#243d83">Process Data</text>
+<rect x="510" y="40" width="145" height="40" rx="8" fill="#edf2ff" stroke="#3157c8"/><text x="582" y="65" fill="#243d83">Transmit Data</text></g>
+<g stroke="#3157c8" stroke-width="1.8"><line x1="117" y1="60" x2="131" y2="60" marker-end="url(#mb)"/><line x1="232" y1="60" x2="246" y2="60" marker-end="url(#mb)"/><line x1="357" y1="60" x2="371" y2="60" marker-end="url(#mb)"/><line x1="492" y1="60" x2="506" y2="60" marker-end="url(#mb)"/></g>
+<path d="M582 82 C582 115 60 115 60 84" fill="none" stroke="#21845b" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#mg)"/><text x="320" y="20" font-size="12" fill="#176746" text-anchor="middle">e.g. every 5 minutes → battery lasts much longer</text></svg>
+
+<h3>إضافة مشغّل — Adding an Actuator</h3>
+<svg viewBox="0 0 660 170" role="img" aria-label="حلقة الاستشعار والقرار والتشغيل">
+<g font-size="12.5" text-anchor="middle" font-weight="bold">
+<rect x="5" y="20" width="120" height="40" rx="8" fill="#effaf4" stroke="#21845b"/><text x="65" y="45" fill="#176746">Temp. sensor</text>
+<rect x="150" y="20" width="90" height="40" rx="8" fill="#243d83"/><text x="195" y="45" fill="#fff">ESP32</text>
+<rect x="265" y="14" width="140" height="52" rx="26" fill="#fff5e9" stroke="#c87521"/><text x="335" y="45" fill="#a85e17">T &gt; 30 °C ?</text>
+<rect x="430" y="20" width="90" height="40" rx="8" fill="#c44747"/><text x="475" y="45" fill="#fff">Relay</text>
+<rect x="545" y="20" width="110" height="40" rx="8" fill="#c44747"/><text x="600" y="45" fill="#fff">Fan</text>
+<rect x="200" y="110" width="260" height="40" rx="10" fill="#effaf4" stroke="#21845b"/><text x="330" y="135" fill="#176746">greenhouse temperature decreases</text></g>
+<g stroke="#3157c8" stroke-width="1.8" fill="none"><line x1="127" y1="40" x2="146" y2="40" marker-end="url(#mb)"/><line x1="242" y1="40" x2="261" y2="40" marker-end="url(#mb)"/><line x1="407" y1="40" x2="426" y2="40" marker-end="url(#mb)"/><line x1="522" y1="40" x2="541" y2="40" marker-end="url(#mb)"/><path d="M600 62 L600 130 L462 130" stroke="#21845b" marker-end="url(#mg)"/><path d="M198 130 L65 130 L65 62" stroke="#21845b" marker-end="url(#mg)"/></g>
+<text x="420" y="12" font-size="11" fill="#a85e17">yes</text></svg>
+<p class="caption">حلقة كاملة: البيئة ← حساس ← قياس ← متحكم ← قرار ← مشغّل ← البيئة.</p>
+<div class="warn"><b>التمييز المهم — حساس (Sensor) مقابل عقدة حساس (Sensor node):</b> <bdi>BME280</bdi> وحده <b>حساس</b>. أما تركيبة <bdi>BME280 + ESP32</bdi> + واجهة الاتصال + قدرات المعالجة + مصدر الطاقة فهي <b>عقدة حساس IoT</b>. وطبقة الإدراك ليست مقتصرة على الاستشعار: تشمل التحويل والمعايرة والمعالجة وإدارة الطاقة والتعريف والاتصال والتشغيل. إنها <b>الجسر</b> بين العالم الفيزيائي والنظام الرقمي.</div>
+
+<h3>2.2 مخبر: قراءة بيانات الحساس بـ <bdi>ESP32</bdi> — Lab: Reading Sensor Data</h3>
+<p><b>الهدف:</b> توضيح عمل طبقة الإدراك: توصيل <bdi>BME280</bdi> بـ <bdi>ESP32</bdi>، قراءة الحرارة والرطوبة والضغط، وعرضها على حاسوب متصل بكابل USB.</p>
+<div class="grid">
+<div class="mini"><b>المكونات</b><br><bdi>ESP32</bdi> · <bdi>BME280</bdi> · لوحة تجارب · أسلاك · كابل USB · حاسوب بـ Arduino IDE.</div>
+<div class="mini"><b>المكتبات</b><br>Adafruit BME280 Library · Adafruit Unified Sensor.</div>
+</div>
+<table><tr><th dir="ltr" style="text-align:right"><bdi>BME280</bdi></th><th dir="ltr" style="text-align:right"><bdi>ESP32</bdi></th></tr>
+<tr><td dir="ltr" style="text-align:right">VCC</td><td dir="ltr" style="text-align:right"><bdi>3.3 V</bdi></td></tr><tr><td dir="ltr" style="text-align:right">GND</td><td dir="ltr" style="text-align:right">GND</td></tr>
+<tr><td dir="ltr" style="text-align:right">SDA</td><td dir="ltr" style="text-align:right"><bdi>GPIO 21</bdi></td></tr><tr><td dir="ltr" style="text-align:right">SCL</td><td dir="ltr" style="text-align:right"><bdi>GPIO 22</bdi></td></tr></table>
+<svg viewBox="0 0 660 90" role="img" aria-label="معمارية المخبر">
+<g font-size="13" text-anchor="middle" font-weight="bold">
+<rect x="5" y="20" width="140" height="44" rx="10" fill="#effaf4" stroke="#21845b"/><text x="75" y="47" fill="#176746">Physical env.</text>
+<rect x="180" y="20" width="130" height="44" rx="10" fill="#243d83"/><text x="245" y="47" fill="#fff">BME280</text>
+<rect x="355" y="20" width="120" height="44" rx="10" fill="#c87521"/><text x="415" y="47" fill="#fff">ESP32</text>
+<rect x="515" y="20" width="140" height="44" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="585" y="40" fill="#243d83">Laptop</text><text x="585" y="56" fill="#64748b" font-size="11">Serial Monitor</text>
+<text x="332" y="14" fill="#a85e17" font-size="11.5">I2C (0x76)</text><text x="495" y="14" fill="#21845b" font-size="11.5">USB 115200</text></g>
+<g stroke="#3157c8" stroke-width="1.8"><line x1="147" y1="42" x2="176" y2="42" marker-end="url(#mb)"/><line x1="312" y1="42" x2="351" y2="42" marker-end="url(#mb)"/><line x1="477" y1="42" x2="511" y2="42" marker-end="url(#mb)"/></g></svg>
+<p><b>البرنامج:</b> في <span class="en">setup()</span>: <span class="en">Serial.begin(115200)</span> ثم <span class="en">bme.begin(0x76)</span>، وإذا فشل يطبع "BME280 sensor not found!" ويتوقف. في <span class="en">loop()</span>: يقرأ <span class="en">readTemperature()</span> و<span class="en">readHumidity()</span> و<span class="en"><bdi>readPressure()/100</bdi></span> (للتحويل إلى hPa)، يطبعها، ثم <span class="en">delay(2000)</span>.</p>
+<p><b>التجربة:</b> فتح Serial Monitor، ضبط السرعة على 115200، ملاحظة القياسات، وتسجيل خمس قياسات حرارة في جدول.</p>
+<div class="note"><b>أسئلة المخبر وأجوبتها:</b><br>
+1) ما الكميات المقاسة؟ ← الحرارة، الرطوبة، الضغط الجوي.<br>
+2) دور <bdi>ESP32</bdi>؟ ← يقرأ القياسات من الحساس ويرسلها للحاسوب.<br>
+3) البروتوكول بين <bdi>BME280</bdi> و <bdi>ESP32</bdi>؟ ← <b><bdi>I2C</bdi></b> (SDA على <bdi>GPIO 21</bdi> و SCL على <bdi>GPIO 22)</bdi>.<br>
+4) كيف تنتقل القياسات إلى الحاسوب؟ ← عبر <b>اتصال USB التسلسلي (UART)</b>.<br>
+5) أي مكوّن يمثل طبقة الإدراك؟ ← حساس <bdi>BME280</bdi> مع <bdi>ESP32</bdi> (عقدة الحساس).</div>
+<div class="good"><b>الخلاصة:</b> المخبر يوضح الوظيفة الأساسية لطبقة الإدراك: استشعار الظواهر الفيزيائية وتحويلها إلى معلومات رقمية يعالجها نظام IoT.</div>
+
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 3</b><span class="vt">المعالجة المحلية ومخبر BME280</span></div><video controls preload="none" playsinline poster="videos1/part3.jpg" src="videos1/part3.mp4"></video></div>
+<h3>2.3 طبقة الاتصال (الشبكة) — Connectivity (Network) Layer</h3>
+<p>تنقل البيانات (القياسات عن بعد · Telemetry) من الأجهزة إلى عقد أخرى (البوابات، السحابة)، وتعيد الأوامر والإعدادات إلى الجهاز. تشمل التقنية الفيزيائية والبروتوكولات التي توفر العنونة والتوجيه والموثوقية والأمن.</p>
+<table><tr><th>المستوى</th><th>المحتوى</th></tr>
+<tr><td><b><bdi>Link/PHY</bdi></b> (كيف تسير البتات)</td><td>قريبة المدى: <bdi>Wi-Fi</bdi>، Ethernet، BLE، <bdi>Zigbee/Thread</bdi> · بعيدة المدى: <bdi>LTE/5G</bdi>، <bdi>NB-IoT/LTE-M</bdi>، LoRaWAN، الأقمار الصناعية · مقايضة: المدى مقابل السرعة مقابل الطاقة مقابل الكلفة؛ طيف مرخّص أو غير مرخّص</td></tr>
+<tr><td><b>Networking</b> (كيف تصل الحزم)</td><td>العنونة والتوجيه: <bdi>IPv4/IPv6</bdi>، توجيه شبكي متعدد القفزات (<bdi>Thread/Zigbee)</bdi> · الطوبولوجيا: نجمية (<bdi>Wi-Fi)</bdi>، شبكية (Mesh)، نقطة لنقطة (روابط تسلسلية) · الموثوقية: إعادة الإرسال، التخزين المؤقت أثناء الانقطاع، المهلات والتراجع</td></tr>
+<tr><td><b>Transport/Application</b> (كيف تُتبادل الرسائل)</td><td>انظر الجدول التالي</td></tr>
+<tr><td><b>Security</b> (يُصمَّم من البداية)</td><td>تشفير أثناء النقل: TLS (فوق TCP) أو DTLS (فوق UDP) أو تشفير طبقة الربط (<bdi>WPA2/WPA3)</bdi> · هوية الجهاز: مفاتيح وشهادات، تزويد آمن، حماية من الانتحال</td></tr></table>
+<table><tr><th>البروتوكول</th><th>الخصائص</th></tr>
+<tr><td dir="ltr" style="text-align:right"><b>MQTT</b></td><td>نشر/اشتراك خفيف عبر وسيط (Broker)؛ مستويات QoS ورسائل محتفظ بها (Retained)</td></tr>
+<tr><td dir="ltr" style="text-align:right"><b>CoAP</b></td><td>شبيه REST فوق UDP؛ فعّال للأجهزة المحدودة؛ يتكامل مع DTLS</td></tr>
+<tr><td dir="ltr" style="text-align:right"><b><bdi>HTTP/REST</bdi> · WebSockets</b></td><td>شائع لواجهات السحابة المباشرة؛ عبء أكبر لكنه مدعوم بشكل واسع</td></tr>
+<tr><td dir="ltr" style="text-align:right"><b>AMQP</b></td><td>دلالات رسائل أغنى؛ عادة في الخلفية والبوابات</td></tr></table>
+<div class="note"><b>في المخبر:</b> <bdi>ESP32</bdi> يرسل القراءات إلى الحاسوب عبر USB التسلسلي (UART). ليس "شبكة" بمعنى الإنترنت، لكنه يلعب <b>نفس الدور</b>: قناة اتصال تحمل القياسات من الجهاز إلى عقدة حوسبة أخرى.</div>
+
+<h3>2.4 طبقة الحافة/البوابة — <bdi>Edge/Gateway Layer</bdi> (اختيارية لكنها شائعة)</h3>
+<p>البوابات تجمّع الأجهزة، تترجم البروتوكولات، وتشغّل منطقاً قريباً من الجهاز:</p>
+<ul><li>تقلل <b>زمن الاستجابة</b> واستهلاك عرض النطاق.</li>
+<li>تسمح <b>بالعمل دون اتصال</b> وقواعد السلامة المحلية.</li>
+<li>تبسّط حدود الأمن: <b>بوابة واحدة محصّنة</b> بدل أجهزة كثيرة مكشوفة.</li></ul>
+<h3>2.5 طبقة السحابة/الخلفية — <bdi>Cloud/Back-end Layer</bdi></h3>
+<table><tr><th>الخدمة</th><th>المحتوى</th></tr>
+<tr><td dir="ltr" style="text-align:right"><b>Device management</b></td><td>الهوية، التزويد، الإعداد، التحديث عبر الهواء (OTA)</td></tr>
+<tr><td dir="ltr" style="text-align:right"><b>Data services</b></td><td>الاستقبال، التخزين (سلاسل زمنية، كائنات)، معالجة التدفقات</td></tr>
+<tr><td dir="ltr" style="text-align:right"><b><bdi>Analytics/AI</bdi></b></td><td>كشف الشذوذ، التنبؤ، التحسين</td></tr>
+<tr><td dir="ltr" style="text-align:right"><b>Integration</b></td><td>واجهات لأنظمة المؤسسة (ERP، SCADA، CMMS) وأطراف ثالثة</td></tr></table>
+<h3>2.6 طبقة التطبيق — Application Layer</h3>
+<p>المستخدمون والمشغلون يستهلكون البيانات ويتحكمون في النظام عبر لوحات القيادة، تطبيقات الهاتف، التنبيهات، وسير العمل الآلي.</p>
+<h3>2.7 الاهتمامات العابرة للطبقات — Cross-cutting Concerns</h3>
+<p>عبر كل الطبقات، التصميم الجيد يعالج صراحة: <b>المصادقة والتفويض</b>، <b>التشفير</b>، <b>الموثوقية</b> (QoS، إعادة المحاولة، عدم التأثر بالتكرار · Idempotency)، <b>قابلية الملاحظة</b> (سجلات، مقاييس، تتبع)، و<b>قيود السلامة</b>.</p>
+<div class="note"><b>فكّر:</b> لماذا تُعتبر البوابة "حداً أمنياً أبسط"؟<br><b>الجواب:</b> بدل أن يكون لكل حساس محدود الموارد اتصال مباشر بالإنترنت يجب تحصينه، تتصل الحساسات محلياً بالبوابة، والبوابة وحدها (وهي أقوى حسابياً) تحمل التشفير القوي والمصادقة نحو السحابة. نحمي نقطة واحدة بدل آلاف.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 5</b><span class="vt">الحافة والسحابة والتطبيق</span></div><video controls preload="none" playsinline poster="videos1/part5.jpg" src="videos1/part5.mp4"></video></div>
+</section>
+
+<section class="card"><h2>3. أمثلة تطبيقات IoT — Examples of IoT Applications</h2>
+<table><tr><th>المجال</th><th>حالات الاستعمال</th><th>أجهزة نموذجية</th><th>التحديات</th></tr>
+<tr><td><b>Smart home</b> (البيت الذكي)</td><td>تحسين الطاقة، مراقبة أمنية، أتمتة الراحة</td><td>منظمات حرارة، حساسات حركة، كاميرات، مقابس ذكية</td><td>الخصوصية، التوافقية، موثوقية الشبكة المنزلية</td></tr>
+<tr><td><b>IIoT</b> (IoT الصناعي)</td><td>صيانة تنبؤية، مراقبة الجودة، تتبع الأصول</td><td>حساسات اهتزاز، واجهات PLC، بوابات الآلات</td><td>بيئات قاسية، متطلبات سلامة، تكامل مع أنظمة قديمة</td></tr>
+<tr><td><b><bdi>Healthcare / IoMT</bdi></b> (الصحة)</td><td>مراقبة المرضى، الالتزام بالدواء، تشخيص متصل</td><td>أجهزة قابلة للارتداء، أجهزة قياس السكر، مضخات تسريب ذكية</td><td>الامتثال التنظيمي، حماية البيانات، توفر عالٍ</td></tr>
+<tr><td><b>Smart city</b> (المدينة الذكية)</td><td>استشعار المرور، الركن الذكي، إدارة النفايات، جودة الهواء</td><td>—</td><td>التغطية، الصيانة على نطاق واسع، عمر طويل للأجهزة</td></tr>
+<tr><td><b>Precision agriculture</b> (الزراعة الدقيقة)</td><td>تحسين الري، مراقبة التربة، تتبع المواشي</td><td>—</td><td>اتصال بعيد، قيود الطاقة، نشر موسمي</td></tr></table>
+<h3>قائمة سريعة لتحليل حالة استعمال IoT</h3>
+<ol>
+<li>ماذا يجب أن نستشعر، <b>كم مرة</b>، وبأي <b>دقة</b>؟</li>
+<li>ما الأفعال المطلوبة، وما <b>حدود السلامة</b>؟</li>
+<li>أين تحدث الحوسبة (الجهاز، الحافة، السحابة) و<b>لماذا</b>؟</li>
+<li>ما <b>نموذج التهديد</b> ومتطلبات الخصوصية؟</li>
+<li>كيف ستُزوَّد الأجهزة وتُحدَّث وتُراقَب <b>عبر الزمن</b>؟</li>
+</ol>
+<div class="note"><b>فكّر:</b> طبّق القائمة على البيت الزجاجي.<br><b>الجواب:</b> 1) حرارة ورطوبة وضغط كل 5 دقائق بدقة ±0.5 °C تقريباً. 2) تشغيل المروحة فوق 30 °C، مع حد أقصى لوقت التشغيل كقيد سلامة. 3) المتوسط والعتبة على <bdi>ESP32</bdi> (سرعة وطاقة)، والتحليل طويل المدى في السحابة. 4) منع تزوير القراءات أو تشغيل المروحة عن بعد من طرف غير مصرح. 5) تحديث OTA ومراقبة البطارية.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 6</b><span class="vt">مجالات التطبيق وقائمة التحليل</span></div><video controls preload="none" playsinline poster="videos1/part6.jpg" src="videos1/part6.mp4"></video></div>
+</section>
+
+<section class="card"><h2>ورقة المراجعة السريعة</h2>
+<table><tr><th>المفهوم</th><th>الفكرة الأساسية</th></tr>
+<tr><td dir="ltr" style="text-align:right">IoT</td><td>أشياء مادية + استشعار + حوسبة + اتصال ← بيانات وأفعال.</td></tr>
+<tr><td>4 مكونات</td><td>أجهزة · اتصال · معالجة · تفاعل المستخدم.</td></tr>
+<tr><td>إغلاق الحلقة</td><td>ملاحظة ← فهم ← تدخل.</td></tr>
+<tr><td>5 تحديات</td><td>الحجم · عدم التجانس · القيود · الأمن والخصوصية · دورة الحياة.</td></tr>
+<tr><td>5 طبقات</td><td>الإدراك ← الاتصال ← الحافة ← السحابة ← التطبيق + اهتمامات عابرة.</td></tr>
+<tr><td>وظائف الإدراك</td><td>استشعار · تعريف · معالجة محلية · تشغيل.</td></tr>
+<tr><td dir="ltr" style="text-align:right"><bdi>BME280</bdi></td><td>حرارة + رطوبة + ضغط؛ ADC ومعايرة داخلية؛ <bdi>I2C</bdi> أو SPI.</td></tr>
+<tr><td dir="ltr" style="text-align:right">Sensor vs node</td><td><bdi>BME280</bdi> وحده حساس؛ مع <bdi>ESP32</bdi> والطاقة والاتصال = عقدة.</td></tr>
+<tr><td>المعالجة المحلية</td><td>متوسط 5 قيم = 35 °C ← رسالة واحدة.</td></tr>
+<tr><td>العتبة</td><td>T &gt; 30 °C ← تنبيه أو تشغيل مروحة عبر Relay.</td></tr>
+<tr><td>الطاقة</td><td>Deep sleep ← استيقاظ ← قراءة ← معالجة ← إرسال.</td></tr>
+<tr><td>توصيل المخبر</td><td><bdi>VCC 3.3V</bdi> · GND · <bdi>SDA GPIO21</bdi> · <bdi>SCL GPIO22</bdi> · عنوان 0<bdi>x76</bdi> · 115200.</td></tr>
+<tr><td dir="ltr" style="text-align:right"><bdi>Link/PHY</bdi></td><td>قريب: <bdi>Wi-Fi</bdi>, BLE, Zigbee · بعيد: LTE, <bdi>NB-IoT</bdi>, LoRaWAN.</td></tr>
+<tr><td>البروتوكولات</td><td dir="ltr" style="text-align:right">MQTT (Broker, QoS) · CoAP (UDP, DTLS) · HTTP · AMQP.</td></tr>
+<tr><td>الأمن</td><td><bdi>TLS/DTLS/WPA3</bdi> + هوية الجهاز بالشهادات.</td></tr>
+<tr><td>البوابة</td><td>تقليل التأخير، العمل دون اتصال، حد أمني واحد.</td></tr>
+<tr><td>السحابة</td><td>إدارة الأجهزة و OTA · البيانات · التحليل · التكامل (ERP, SCADA, CMMS).</td></tr></table>
+</section>
+</main><footer>تم إعداد هذا الملخص اعتماداً على مذكرة المقياس على Overleaf: IoT Application Development and Deployment — <bdi>Chapter 1</bdi>.</footer>
+<script src="web.js"></script></body></html>

@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ملخص الجزء 5 | IoT Data Link and Network Protocols</title>
+<style>
+
+:root{--ink:#172033;--muted:#64748b;--bg:#f3f6fb;--card:#fff;--blue:#3157c8;--green:#21845b;--orange:#c87521;--red:#c44747;--line:#dce4ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.85}header{background:linear-gradient(125deg,#15254a,#344fa6 60%,#087f8c);color:white;padding:36px 20px;text-align:center}header h1{font-size:clamp(25px,4vw,39px);margin:0}header p{margin:5px;color:#e0eaff}.tag{display:inline-block;border:1px solid #ffffff70;border-radius:25px;padding:3px 13px;font-size:13px}main{max-width:1050px;margin:24px auto;padding:0 16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:17px 0;box-shadow:0 5px 18px #2538580a}h2{font-size:23px;margin:0 0 12px;color:#243d83;border-bottom:2px solid #e7edfa;padding-bottom:8px}h3{font-size:18px;margin:18px 0 8px;color:#245e79}.en{direction:ltr;unicode-bidi:embed;display:inline-block;color:#3655a6;font-weight:bold}.lead{font-size:17px;color:#334155}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}.mini{background:#f7f9fd;border:1px solid var(--line);padding:13px;border-radius:12px}.mini b{color:#29499a}.note,.warn,.good{padding:12px 15px;border-radius:9px;margin:13px 0}.note{background:#eef5ff;border-right:4px solid var(--blue)}.warn{background:#fff6ed;border-right:4px solid var(--orange)}.good{background:#effaf4;border-right:4px solid var(--green)}.flow{display:flex;align-items:stretch;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}.node{background:#edf2ff;border:1px solid #b9c8f4;border-radius:11px;padding:11px;text-align:center;min-width:125px;flex:1}.node strong{display:block;color:#2848a0}.arrow{align-self:center;color:#7585aa;font-size:22px}svg{max-width:100%;height:auto;display:block;margin:12px auto;direction:ltr;unicode-bidi:isolate}.caption{text-align:center;color:var(--muted);font-size:13px}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:9px;text-align:right;vertical-align:top}th{background:#eaf0ff;color:#263f86}tr:nth-child(even) td{background:#fafcff}ul,ol{padding-right:24px}li{margin:5px 0}footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}@media(max-width:600px){.card{padding:16px}table{font-size:12px}th,td{padding:6px}}@media print{body{background:white}.card{box-shadow:none;break-inside:avoid}header{print-color-adjust:exact}.note,.warn,.good,th{print-color-adjust:exact}}
+
+bdi{white-space:nowrap}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3157c8"/></marker>
+<marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c44747"/></marker>
+<marker id="mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c87521"/></marker>
+<marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#21845b"/></marker>
+</defs></svg><header><h1>الجزء 5: بروتوكولات طبقة الربط وطبقة الشبكة في IoT</h1><p>IoT Data Link &amp; Network Layer Protocols</p><span class="tag">IoT Application Development and Deployment · ملخص للفهم مع المخططات</span></header><main>
+
+<section class="card"><h2>خريطة الدرس — Big Picture</h2>
+<p class="lead">الملف يرتب بروتوكولات IoT حسب الطبقة: أولاً <b>طبقة ربط البيانات (Data Link)</b> التي تنقل الإطار لاسلكياً بين جارين، ثم <b>طبقة الشبكة (Network)</b> التي تعطي العنوان وتجد الطريق من المصدر إلى الوجهة.</p>
+<svg viewBox="0 0 660 250" role="img" aria-label="خريطة بروتوكولات IoT">
+<g font-size="13" text-anchor="middle" font-weight="bold">
+<rect x="230" y="5" width="200" height="38" rx="10" fill="#243d83"/><text x="330" y="29" fill="#fff">IoT protocols</text>
+<rect x="10" y="65" width="300" height="38" rx="10" fill="#edf2ff" stroke="#3157c8"/><text x="160" y="89" fill="#243d83">1. Data Link layer</text>
+<rect x="350" y="65" width="300" height="38" rx="10" fill="#effaf4" stroke="#21845b"/><text x="500" y="89" fill="#176746">2. Network layer</text></g>
+<g font-size="11.5" text-anchor="middle" font-weight="bold">
+<rect x="10" y="120" width="145" height="28" rx="6" fill="#fff5e9" stroke="#c87521"/><text x="82" y="139" fill="#a85e17">WirelessHART</text>
+<rect x="165" y="120" width="145" height="28" rx="6" fill="#fff5e9" stroke="#c87521"/><text x="237" y="139" fill="#a85e17">Bluetooth / BLE</text>
+<rect x="10" y="156" width="145" height="28" rx="6" fill="#fff5e9" stroke="#c87521"/><text x="82" y="175" fill="#a85e17">Z-Wave</text>
+<rect x="165" y="156" width="145" height="28" rx="6" fill="#fff5e9" stroke="#c87521"/><text x="237" y="175" fill="#a85e17">ZigBee</text>
+<rect x="10" y="192" width="145" height="28" rx="6" fill="#fff5e9" stroke="#c87521"/><text x="82" y="211" fill="#a85e17">LoRaWAN</text>
+<rect x="165" y="192" width="145" height="28" rx="6" fill="#fff5e9" stroke="#c87521"/><text x="237" y="211" fill="#a85e17">DASH7</text>
+<text x="500" y="125" fill="#176746" font-size="11">Encapsulation</text>
+<rect x="350" y="132" width="95" height="28" rx="6" fill="#f7f9fd" stroke="#9aa3b5"/><text x="397" y="151" fill="#334155">IPv4 / IPv6</text>
+<rect x="452" y="132" width="95" height="28" rx="6" fill="#f7f9fd" stroke="#9aa3b5"/><text x="499" y="151" fill="#334155">6LoWPAN</text>
+<rect x="554" y="132" width="96" height="28" rx="6" fill="#f7f9fd" stroke="#9aa3b5"/><text x="602" y="151" fill="#334155">6TiSCH</text>
+<text x="500" y="180" fill="#176746" font-size="11">Support</text>
+<rect x="350" y="187" width="95" height="28" rx="6" fill="#f7f9fd" stroke="#9aa3b5"/><text x="397" y="206" fill="#334155">ND</text>
+<rect x="452" y="187" width="95" height="28" rx="6" fill="#f7f9fd" stroke="#9aa3b5"/><text x="499" y="206" fill="#334155">DHCP</text>
+<rect x="554" y="187" width="96" height="28" rx="6" fill="#f7f9fd" stroke="#9aa3b5"/><text x="602" y="206" fill="#334155">ICMP</text>
+<text x="500" y="233" fill="#176746" font-size="11">Routing: RPL · CORPL · CARP</text></g>
+<g stroke="#3157c8" stroke-width="1.6" fill="none"><path d="M330 43 L160 63" marker-end="url(#mb)"/><path d="M330 43 L500 63" marker-end="url(#mb)"/></g></svg>
+<div class="note"><b>طبقة الشبكة تنقسم إلى جزأين:</b> طبقة <b>التوجيه (Routing)</b> التي تنقل الحزم من المصدر إلى الوجهة، وطبقة <b>التغليف (Encapsulation)</b> التي تكوّن الحزم.</div>
+</section>
+
+<section class="card"><h2>1. بروتوكولات طبقة الربط — Data Link Protocols</h2>
+<p>تقدّم خدمتها لطبقة الشبكة فوقها. كل تقنية تحاول التوفيق بين ثلاثة أشياء: <b>المدى</b>، <b>سرعة النقل</b>، و<b>استهلاك الطاقة</b>.</p>
+
+<h3>1.1 بروتوكول WirelessHART</h3>
+<p><b>HART</b> (Highway Addressable Remote Transducer): معيار مفتوح لإرسال معلومات رقمية فوق أسلاك تماثلية بين الأجهزة الذكية وأنظمة التحكم الصناعية. <b>WirelessHART</b> هو نسخته اللاسلكية على <bdi dir="ltr">2.4 GHz</bdi> (نطاق مجاني عالمياً).</p>
+<svg viewBox="0 0 660 190" role="img" aria-label="شبكة WirelessHART الشبكية">
+<g stroke="#9aa3b5" stroke-width="1.4"><line x1="80" y1="60" x2="200" y2="40"/><line x1="80" y1="60" x2="190" y2="130"/><line x1="200" y1="40" x2="330" y2="70"/><line x1="190" y1="130" x2="330" y2="70"/><line x1="190" y1="130" x2="320" y2="160"/><line x1="330" y1="70" x2="460" y2="50"/><line x1="320" y1="160" x2="460" y2="130"/><line x1="330" y1="70" x2="460" y2="130"/><line x1="460" y1="50" x2="580" y2="95"/><line x1="460" y1="130" x2="580" y2="95"/></g>
+<g stroke="#3157c8" stroke-width="3" fill="none"><path d="M80 60 L200 40 L330 70 L460 50 L572 92" marker-end="url(#mb)"/></g>
+<g stroke="#c87521" stroke-width="2.4" stroke-dasharray="6 4" fill="none"><path d="M80 66 L190 136 L320 160 L460 130 L572 100" marker-end="url(#mo)"/></g>
+<g fill="#21845b"><circle cx="80" cy="60" r="13"/><circle cx="200" cy="40" r="11"/><circle cx="190" cy="130" r="11"/><circle cx="330" cy="70" r="11"/><circle cx="320" cy="160" r="11"/><circle cx="460" cy="50" r="11"/><circle cx="460" cy="130" r="11"/></g>
+<rect x="575" y="75" width="80" height="40" rx="8" fill="#243d83"/>
+<g font-size="11.5" text-anchor="middle" font-weight="bold"><text x="615" y="99" fill="#fff">Gateway</text><text x="80" y="30" fill="#176746">source</text><text x="330" y="25" fill="#243d83">main route</text><text x="250" y="185" fill="#a85e17">alternative route (if a node fails)</text></g></svg>
+<ul><li><b>شبكة شبكية مسطحة (Flat mesh):</b> كل جهاز ميداني <b>مصدر ومكرر</b> في نفس الوقت؛ الرسالة تقفز من جار لجار حتى المحطة القاعدية. الطرق البديلة تُحضَّر في مرحلة التهيئة، فإذا انقطع طريق (عائق أو جهاز معطل) تذهب الرسالة آلياً في طريق آخر ← <b>مدى أوسع + موثوقية أعلى</b>.</li>
+<li><b>TDMA</b> (تقسيم الوقت): الأجهزة متزامنة في فترات زمنية مدتها <bdi dir="ltr">10 ms</bdi> ← شبكة بلا تصادم، وكل محطة تستيقظ فقط في فترتها.</li>
+<li><b>FHSS</b> (القفز الترددي): يقفز بين <b>15 قناة</b> من قنوات <bdi>IEEE 802.15.4</bdi> ضد التشويش، والقنوات المشغولة تُحجب.</li></ul>
+<div class="note"><b>لماذا 1500 اتصال في الثانية؟</b> في الثانية الواحدة <span class="en">1000 / 10 = 100</span> فترة زمنية، وفي كل فترة يمكن استعمال 15 قناة معاً ← <span class="en">100 × 15 = 1500</span> اتصال في الثانية. (الملف كتب "10s" وقصده <bdi dir="ltr">10 ms</bdi>.)</div>
+
+<h3>1.2 بلوتوث و BLE — Bluetooth</h3>
+<p>اتصال لاسلكي قصير المدى مدمج في الهواتف، على <bdi dir="ltr">2.4 GHz</bdi> ISM بسرعة حتى <bdi dir="ltr">3 Mbps</bdi>. ثلاثة أصناف: <b>Classic</b>، <b>Low Energy</b>، <b>SmartReady</b>. والإصدار <b><bdi>Bluetooth 5</bdi></b> صُمّم خصيصاً لـ IoT.</p>
+<table><tr><th>الخاصية</th><th>القيمة</th></tr>
+<tr><td>المعيار</td><td dir="ltr" style="text-align:right"><bdi>Bluetooth 4.2</bdi></td></tr><tr><td>التردد</td><td dir="ltr" style="text-align:right"><bdi dir="ltr">2.4 GHz</bdi></td></tr>
+<tr><td>المدى</td><td dir="ltr" style="text-align:right"><bdi dir="ltr">50–150 m</bdi></td></tr><tr><td>السرعة</td><td dir="ltr" style="text-align:right"><bdi dir="ltr">3 Mbps</bdi></td></tr>
+<tr><td>المزايا</td><td>لاسلكي، رخيص، سهل التركيب، مجاني إذا كان مدمجاً</td></tr>
+<tr><td>العيوب</td><td>مدى قصير، ويربط جهازين فقط في كل مرة</td></tr></table>
+<svg viewBox="0 0 660 130" role="img" aria-label="اكتشاف BLE بإطارات الإعلان">
+<g font-size="12.5" text-anchor="middle" font-weight="bold">
+<rect x="20" y="40" width="130" height="50" rx="10" fill="#21845b"/><text x="85" y="62" fill="#fff">Slave</text><text x="85" y="80" fill="#d1fae5" font-size="11">sensor (sleeps)</text>
+<rect x="510" y="40" width="130" height="50" rx="10" fill="#243d83"/><text x="575" y="62" fill="#fff">Master</text><text x="575" y="80" fill="#dbe4ff" font-size="11">phone</text></g>
+<line x1="152" y1="52" x2="506" y2="52" stroke="#c87521" stroke-width="2" marker-end="url(#mo)"/>
+<line x1="506" y1="80" x2="154" y2="80" stroke="#3157c8" stroke-width="2" marker-end="url(#mb)"/>
+<g font-size="12" text-anchor="middle"><text x="330" y="44" fill="#a85e17">1. advertising frames on advertisement channels</text><text x="330" y="100" fill="#243d83">2. master scans channels, finds slave, connects</text><text x="330" y="120" fill="#334155">3. data frames, then back to sleep</text></g></svg>
+<p><b>BLE (Bluetooth Low Energy):</b> بروتوكول بطبقتي PHY و MAC للأجهزة قليلة الطاقة وقليلة البيانات. يبقى <b>نائماً</b> إلا عند بدء الاتصال ونقل البيانات ← يوفّر البطارية. معماريته <b>سيد/تابع</b>، وله نوعان من الإطارات: <b>إطارات الإعلان (Advertising)</b> و<b>إطارات البيانات (Data)</b>.</p>
+
+<h3>1.3 بروتوكول <bdi>Z-Wave</bdi></h3>
+<p>بروتوكول لاسلكي للرسائل الصغيرة في <b>أتمتة المنزل</b>، على شبكة شبكية (Mesh) بمتحكم رئيسي ومتحكمات ثانوية.</p>
+<table><tr><th>الخاصية</th><th>القيمة</th></tr>
+<tr><td>المعيار</td><td dir="ltr" style="text-align:right">Z-Wave Alliance ZAD12837 / ITU-T G.9959</td></tr>
+<tr><td>التردد</td><td>حوالي <bdi dir="ltr">900 MHz</bdi> (<bdi dir="ltr">908.42 MHz</bdi>؛ الملف كتب GHz خطأً)</td></tr>
+<tr><td>المدى</td><td dir="ltr" style="text-align:right"><bdi dir="ltr">30–100 m</bdi></td></tr><tr><td>السرعة</td><td dir="ltr" style="text-align:right"><bdi dir="ltr">100 kbps</bdi></td></tr>
+<tr><td>المزايا</td><td>طاقة قليلة، تحكم محلي أو عن بعد، تركيب بسيط، توافقية</td></tr>
+<tr><td>التطبيقات</td><td>المنتجات الذكية، توفير الطاقة، أمن المنزل</td></tr></table>
+
+<h3>1.4 بروتوكول ZigBee (Smart Energy)</h3>
+<p>شبكة شخصية لاسلكية <b>قليلة الطاقة وقليلة السرعة</b> مبنية على <b><bdi>IEEE 802.15.4</bdi></b> على <bdi dir="ltr">2.4 GHz</bdi>، للمنازل والصناعة. تدعم الطوبولوجيا <b>النجمية</b> و<b>العنقودية</b> و<b>الشبكية</b>.</p>
+<svg viewBox="0 0 660 150" role="img" aria-label="أجهزة شبكة ZigBee">
+<g stroke="#9aa3b5" stroke-width="1.5"><line x1="330" y1="70" x2="190" y2="50"/><line x1="330" y1="70" x2="470" y2="50"/><line x1="330" y1="70" x2="330" y2="125"/><line x1="190" y1="50" x2="80" y2="30"/><line x1="190" y1="50" x2="80" y2="100"/><line x1="470" y1="50" x2="580" y2="30"/><line x1="470" y1="50" x2="580" y2="100"/><line x1="190" y1="50" x2="470" y2="50" stroke-dasharray="4 4"/></g>
+<circle cx="330" cy="70" r="20" fill="#243d83"/><circle cx="190" cy="50" r="15" fill="#c87521"/><circle cx="470" cy="50" r="15" fill="#c87521"/>
+<g fill="#21845b"><circle cx="80" cy="30" r="10"/><circle cx="80" cy="100" r="10"/><circle cx="580" cy="30" r="10"/><circle cx="580" cy="100" r="10"/><circle cx="330" cy="125" r="10"/></g>
+<g font-size="11.5" font-weight="bold" text-anchor="middle"><text x="330" y="105" fill="#243d83">Coordinator</text><text x="190" y="85" fill="#a85e17">Router</text><text x="470" y="85" fill="#a85e17">Router</text><text x="80" y="128" fill="#176746">End device</text><text x="580" y="128" fill="#176746">End device</text></g></svg>
+<table><tr><th>الخاصية</th><th>القيمة</th></tr>
+<tr><td>المعيار</td><td><bdi>ZigBee 3.0</bdi> على <bdi>IEEE 802.15.4</bdi></td></tr><tr><td>التردد</td><td dir="ltr" style="text-align:right"><bdi dir="ltr">2.4 GHz</bdi></td></tr>
+<tr><td>المدى</td><td dir="ltr" style="text-align:right"><bdi dir="ltr">10–100 m</bdi></td></tr><tr><td>السرعة</td><td dir="ltr" style="text-align:right"><bdi dir="ltr">250 kbps</bdi></td></tr>
+<tr><td>المزايا</td><td>لاسلكي، شبكي، اتصال مباشر، طاقة قليلة</td></tr>
+<tr><td>العيوب</td><td>مكلف، سرعة منخفضة على مسافة صغيرة</td></tr>
+<tr><td>التطبيقات</td><td>التحكم التجاري والسكني، الصحة، الشبكة المنزلية، التحكم الصناعي، الإلكترونيات</td></tr></table>
+
+<h3>1.5 بروتوكول LoRaWAN</h3>
+<p><b>Long Range Wide Area Network:</b> شبكة واسعة قليلة الطاقة لشبكات عامة كبيرة بملايين الأجهزة، يديرها <b>مشغّل واحد</b>، اتصال ثنائي الاتجاه رخيص ومتنقل وآمن.</p>
+<table><tr><th>الخاصية</th><th>القيمة</th></tr>
+<tr><td>التردد</td><td>متنوع</td></tr>
+<tr><td>المدى</td><td><bdi dir="ltr">2–5 km</bdi> في المدينة، <bdi dir="ltr">15 km</bdi> في الضواحي</td></tr>
+<tr><td>السرعة</td><td dir="ltr" style="text-align:right"><bdi dir="ltr">0.3–50 kbps</bdi></td></tr></table>
+
+<h3>1.6 بروتوكول <bdi>DASH7</bdi> (<bdi>D7A)</bdi></h3>
+<p>معيار مفتوح مجاني (بلا براءات)، <b>"يعمل فوراً" (<bdi>instant-on)</bdi></b>، بمدى متوسط وطاقة قليلة، تحت <bdi dir="ltr">1 GHz</bdi>، مشتق من <b><bdi>ISO 18000-7</bdi></b> للـ RFID النشط. للرسائل القصيرة: قراءات حساسات، رسائل نصية، إحداثيات إعلانية.</p>
+<ul><li><b>الأداء:</b> زمن استجابة حوالي <b>ثانية واحدة</b> مع استهلاك متوسط <bdi dir="ltr">30 µA</bdi> فقط. التزامن المحلي والعنونة الذكية تسمح بتحديث آلاف الحساسات معاً.</li>
+<li><b>موقعه:</b> يملأ الفراغ بين الشبكات القصيرة (Bluetooth، <bdi>Wi-Fi)</bdi> والطويلة (LoRaWAN، SigFox)؛ مدى فعلي <bdi dir="ltr">100–500 m</bdi>، وحتى <bdi dir="ltr">1 km</bdi> أو أكثر في خط النظر (اختُبر حتى <bdi dir="ltr">10 km</bdi>).</li>
+<li><b>الترددات:</b> <bdi dir="ltr">433</bdi> و <bdi dir="ltr">868</bdi> و <bdi dir="ltr">916 MHz</bdi>: مجانية عالمياً، <b>تخترق الخرسانة والماء</b>، وتكفيها بطارية زر.</li>
+<li><b>ميزانية الربط:</b> حتى <bdi dir="ltr">140 dB</bdi> بقدرة إرسال <bdi dir="ltr">27 dBm</bdi>.</li></ul>
+<table><tr><th dir="ltr" style="text-align:right">B.L.A.S.T.</th><th>المعنى</th></tr>
+<tr><td><b>Bursty</b> (متقطع)</td><td>نقل مفاجئ قصير، بلا فيديو أو صوت</td></tr>
+<tr><td><b>Light</b> (خفيف)</td><td>الحزمة غالباً ≤ <b>256 بايت</b></td></tr>
+<tr><td><b>Asynchronous</b> (غير متزامن)</td><td>أمر ثم رد، بلا مصافحة أو تزامن دوري</td></tr>
+<tr><td><b>Stealth</b> (خفي)</td><td>لا يحتاج إرسال منارات (Beacons) دورية ليرد</td></tr>
+<tr><td><b>Transitive</b> (متنقل)</td><td>الأجهزة متنقلة، والتركيز على الرفع (Upload) لا على التنزيل، فلا تحتاج بنية ثابتة</td></tr></table>
+<ul><li><b>مزايا إضافية:</b> اتصال <b>من شريحة إلى شريحة (<bdi>Tag-to-tag)</bdi></b>، تحديد الموقع بدقة <bdi dir="ltr">1 m</bdi> (تجربة على <bdi dir="ltr">433 MHz</bdi>)، بروتوكول استعلام مدمج يقلل الذهاب والإياب، ويمكن وضع تعديل مثل LoRa تحت طبقة الشبكة <bdi>D7ANL</bdi>.</li>
+<li><b>التطبيقات:</b> أتمتة المباني والطاقة الذكية، الخدمات حسب الموقع، الإعلانات الذكية، مراقبة ضغط الإطارات <b>TPMS</b> (نفس التردد <bdi dir="ltr">433 MHz</bdi>)، اللوجستيك وسلسلة التبريد (اللقاحات، الخضر).</li></ul>
+
+<h3>1.7 المقارنة الكبرى</h3>
+<table><tr><th>البروتوكول</th><th>التردد</th><th>المدى</th><th>السرعة</th></tr>
+<tr><td dir="ltr" style="text-align:right"><b>WirelessHART</b></td><td dir="ltr" style="text-align:right"><bdi dir="ltr">2.4 GHz</bdi></td><td>شبكي يمتد</td><td>—</td></tr>
+<tr><td dir="ltr" style="text-align:right"><b>Bluetooth</b></td><td dir="ltr" style="text-align:right"><bdi dir="ltr">2.4 GHz</bdi></td><td dir="ltr" style="text-align:right"><bdi dir="ltr">50–150 m</bdi></td><td dir="ltr" style="text-align:right"><bdi dir="ltr">3 Mbps</bdi></td></tr>
+<tr><td dir="ltr" style="text-align:right"><b><bdi>Z-Wave</bdi></b></td><td dir="ltr" style="text-align:right"><bdi dir="ltr">≈ 900 MHz</bdi></td><td dir="ltr" style="text-align:right"><bdi dir="ltr">30–100 m</bdi></td><td dir="ltr" style="text-align:right"><bdi dir="ltr">100 kbps</bdi></td></tr>
+<tr><td dir="ltr" style="text-align:right"><b>ZigBee</b></td><td dir="ltr" style="text-align:right"><bdi dir="ltr">2.4 GHz</bdi></td><td dir="ltr" style="text-align:right"><bdi dir="ltr">10–100 m</bdi></td><td dir="ltr" style="text-align:right"><bdi dir="ltr">250 kbps</bdi></td></tr>
+<tr><td dir="ltr" style="text-align:right"><b><bdi>DASH7</bdi></b></td><td dir="ltr" style="text-align:right"><bdi dir="ltr">433/868/916 MHz</bdi></td><td dir="ltr" style="text-align:right"><bdi dir="ltr">100–500 m</bdi></td><td>رسائل قصيرة</td></tr>
+<tr><td dir="ltr" style="text-align:right"><b>LoRaWAN</b></td><td>متنوع</td><td dir="ltr" style="text-align:right"><bdi dir="ltr">2–15 km</bdi></td><td dir="ltr" style="text-align:right"><bdi dir="ltr">0.3–50 kbps</bdi></td></tr></table>
+<div class="note"><b>فكّر:</b> حساس رطوبة في حقل نخيل بعيد <bdi dir="ltr">8 km</bdi> عن البوابة، يرسل قراءة كل ساعة. أي بروتوكول؟<br><b>الجواب:</b> <b>LoRaWAN</b>: المدى الطويل وطاقة قليلة جداً، والسرعة المنخفضة لا تهم لأن القراءة صغيرة. Bluetooth و ZigBee مداهما أقصر بكثير.</div>
+</section>
+
+<section class="card"><h2>2. عنونة IP — <bdi>IPv4</bdi> و <bdi>IPv6</bdi></h2>
+<p><b>IP:</b> لكل جهاز في الشبكة عنوان يستعمله للتواصل ويعمل كمعرّف له، ويحدد البروتوكول صيغة الحزم. يُجمع مع TCP في <b><bdi>TCP/IP</bdi></b> الذي ينشئ اتصالاً افتراضياً بين المصدر والوجهة. العنوان = <b>جزء الشبكة</b> + <b>جزء المضيف</b>.</p>
+<h3>2.1 العنوان <bdi>IPv4</bdi></h3>
+<p>عنوان <b>32 بت</b> من 4 أرقام تفصل بينها نقاط، كل رقم <b>ثُمانية (Octet)</b> قيمتها من 0 إلى 255 ← <span class="en">2³² = 4 294 967 296</span> عنوان.</p>
+<div class="note"><b>مثال محلول: تحويل <span class="en">66.94.29.13</span> إلى ثنائي.</b> أوزان البتات: <span class="en">128 64 32 16 8 4 2 1</span><br>
+<b>66</b> = 64 + 2 ← <span class="en">01000010</span><br>
+<b>94</b> = 64 + 16 + 8 + 4 + 2 ← <span class="en">01011110</span><br>
+<b>29</b> = 16 + 8 + 4 + 1 ← <span class="en">00011101</span><br>
+<b>13</b> = 8 + 4 + 1 ← <span class="en">00001101</span></div>
+<div class="warn"><b>مشكلة <bdi>IPv4</bdi>:</b> حوالي 4 مليارات عنوان لا تكفي لـ 7.6 مليار إنسان لكل منهم عدة أجهزة. حلول مؤقتة: VLSM، NAT، PAT، الأصناف... لكنها غير كافية ← ظهر <b><bdi>IPv6</bdi></b>.</div>
+<h3>2.2 العنوان <bdi>IPv6</bdi></h3>
+<p>عنوان <b>128 بت</b> بالست عشري: <b>8 حقول</b> كل حقل 16 بت، تفصل بينها <b>نقطتان (:)</b>، وكل رمز ست عشري = 4 بت ← حوالي <span class="en">3.4 × 10³⁸</span> عنوان (340 undecillion). ترويسته أبسط من <bdi>IPv4</bdi>.</p>
+<svg viewBox="0 0 660 120" role="img" aria-label="صيغة IPv4 و IPv6">
+<g font-size="12" text-anchor="middle" font-weight="bold">
+<text x="330" y="16" fill="#243d83">IPv4 — 4 × 8 bits, decimal, dots</text>
+<rect x="150" y="24" width="85" height="28" fill="#3157c8"/><text x="192" y="43" fill="#fff">66</text>
+<rect x="240" y="24" width="85" height="28" fill="#3157c8"/><text x="282" y="43" fill="#fff">94</text>
+<rect x="330" y="24" width="85" height="28" fill="#3157c8"/><text x="372" y="43" fill="#fff">29</text>
+<rect x="420" y="24" width="85" height="28" fill="#3157c8"/><text x="462" y="43" fill="#fff">13</text>
+<text x="330" y="72" fill="#176746">IPv6 — 8 × 16 bits, hexadecimal, colons</text>
+<g font-size="10.5"><rect x="10" y="80" width="76" height="28" fill="#21845b"/><text x="48" y="99" fill="#fff">2001</text>
+<rect x="90" y="80" width="76" height="28" fill="#21845b"/><text x="128" y="99" fill="#fff">0db8</text>
+<rect x="170" y="80" width="76" height="28" fill="#21845b"/><text x="208" y="99" fill="#fff">85a3</text>
+<rect x="250" y="80" width="76" height="28" fill="#21845b"/><text x="288" y="99" fill="#fff">0000</text>
+<rect x="330" y="80" width="76" height="28" fill="#21845b"/><text x="368" y="99" fill="#fff">0000</text>
+<rect x="410" y="80" width="76" height="28" fill="#21845b"/><text x="448" y="99" fill="#fff">8a2e</text>
+<rect x="490" y="80" width="76" height="28" fill="#21845b"/><text x="528" y="99" fill="#fff">0370</text>
+<rect x="570" y="80" width="80" height="28" fill="#21845b"/><text x="610" y="99" fill="#fff">7334</text></g></g></svg>
+<p class="caption">العنوان في الأسفل مثال توضيحي، ليس من الملف.</p>
+<p><b>استراتيجيات الانتقال من <bdi>IPv4</bdi> إلى <bdi>IPv6</bdi>:</b></p>
+<ul><li><b>Dual stacking:</b> الجهاز يحمل الإصدارين معاً.</li>
+<li><b>Tunneling:</b> حزم <bdi>IPv6</bdi> تعبر شبكة <bdi>IPv4</bdi> للوصول إلى <bdi>IPv6</bdi>.</li>
+<li><b>NAT:</b> الترجمة تسمح بتواصل مضيفين بإصدارين مختلفين.</li></ul>
+<table><tr><th>المعيار</th><th dir="ltr" style="text-align:right"><bdi>IPv4</bdi></th><th dir="ltr" style="text-align:right"><bdi>IPv6</bdi></th></tr>
+<tr><td>الطول</td><td>32 بت</td><td>128 بت</td></tr>
+<tr><td>الحقول</td><td>4، رقمية، بنقاط</td><td>8، حروف وأرقام، بنقطتين</td></tr>
+<tr><td>الأصناف</td><td>5 (A، B، C، D، E)</td><td>بلا أصناف</td></tr>
+<tr><td dir="ltr" style="text-align:right">VLSM</td><td>يدعمه</td><td>لا يدعمه</td></tr>
+<tr><td>الإعداد</td><td>يدوي و DHCP</td><td>يدوي، DHCP، آلي، إعادة ترقيم</td></tr>
+<tr><td>الاتصال من طرف لطرف</td><td>غير ممكن</td><td>ممكن</td></tr>
+<tr><td>الأمن</td><td>يعتمد على التطبيق</td><td>IPsec مدمج + تشفير ومصادقة</td></tr>
+<tr><td>التمثيل</td><td>عشري</td><td>ست عشري</td></tr>
+<tr><td>التجزئة (Fragmentation)</td><td>المرسل والموجّهات</td><td>المرسل فقط</td></tr>
+<tr><td>تعريف التدفق</td><td>لا يوجد</td><td>حقل Flow label</td></tr>
+<tr><td dir="ltr" style="text-align:right">Checksum</td><td>موجود</td><td>غير موجود</td></tr>
+<tr><td>الإرسال</td><td dir="ltr" style="text-align:right">Broadcast</td><td dir="ltr" style="text-align:right">Multicast</td></tr>
+<tr><td>عدد الثُمانيات</td><td dir="ltr" style="text-align:right">4</td><td>16 (8 حقول × 2)</td></tr></table>
+</section>
+
+<section class="card"><h2>3. التغليف: 6LoWPAN و 6TiSCH</h2>
+<h3>3.1 بروتوكول 6LoWPAN</h3>
+<p><b>IPv6 over Low-Power Wireless Personal Area Network:</b> نسخة خفيفة من IP تسير فوق الشبكات البطيئة، لأجهزة محدودة المعالجة؛ أساساً لأتمتة المنازل والمباني. يعمل على <bdi dir="ltr">2.4 GHz</bdi> بسرعة <bdi dir="ltr">250 kbps</bdi>، والمعيار <b><bdi>RFC 6282</bdi></b>، ويُستعمل فوق Bluetooth Smart و ZigBee وراديو تحت <bdi dir="ltr">1 GHz</bdi>.</p>
+<svg viewBox="0 0 660 150" role="img" aria-label="موقع 6LoWPAN في المكدس">
+<g font-size="12.5" text-anchor="middle" font-weight="bold">
+<rect x="180" y="5" width="300" height="26" rx="5" fill="#edf2ff" stroke="#3157c8"/><text x="330" y="23" fill="#243d83">Application</text>
+<rect x="180" y="33" width="300" height="26" rx="5" fill="#edf2ff" stroke="#3157c8"/><text x="330" y="51" fill="#243d83">Transport (UDP)</text>
+<rect x="180" y="61" width="300" height="26" rx="5" fill="#edf2ff" stroke="#3157c8"/><text x="330" y="79" fill="#243d83">Network (IPv6)</text>
+<rect x="180" y="89" width="300" height="26" rx="5" fill="#c87521"/><text x="330" y="107" fill="#fff">Adaptation: 6LoWPAN</text>
+<rect x="180" y="117" width="300" height="26" rx="5" fill="#effaf4" stroke="#21845b"/><text x="330" y="135" fill="#176746">Data link + Physical (IEEE 802.15.4)</text></g>
+<g font-size="11" fill="#a85e17" text-anchor="middle"><text x="570" y="100">compresses the big</text><text x="570" y="115">IPv6 header</text></g>
+<g fill="#c44747" font-size="11" text-anchor="middle"><text x="90" y="60">attacks can</text><text x="90" y="75">target every layer</text></g></svg>
+<div class="warn"><b>الأمن نقطة ضعف كبيرة:</b> 6LoWPAN يجمع نظامين (<bdi>IPv6</bdi> والشبكة قليلة الطاقة)، فالهجوم ممكن من الجهتين ويستهدف كل طبقات المكدس: الفيزيائية، الربط، التكييف، الشبكة، النقل، التطبيق.</div>
+<h3>3.2 بروتوكول 6TiSCH</h3>
+<p>مجموعة عمل في <b>IETF</b> وحّدت بروتوكولات لشبكات <bdi>IPv6</bdi> صناعية قليلة الطاقة، فوق نمط <b>TSCH</b> (Time Slotted Channel Hopping: فترات زمنية + قفز بين القنوات) من <b><bdi>IEEE 802.15.4e</bdi></b>. هو "الغراء" بين شبكات TSCH و 6LoWPAN، وحسّن ضغط الترويسات، والتغليف <bdi>IP-in-IP</bdi>، واكتشاف الجيران في 6LoWPAN، والتوجيه، وإدارة الأمن.</p>
+<div class="good"><b>الربط بين الدرسين:</b> TSCH يشبه فكرة WirelessHART تماماً: <b>فترات زمنية</b> (مثل TDMA) + <b>قفز ترددي</b> (مثل FHSS). 6TiSCH يضيف فوقها <bdi>IPv6</bdi>.</div>
+</section>
+
+<section class="card"><h2>4. بروتوكولات الدعم: ND و DHCP و ICMP</h2>
+<h3>4.1 اكتشاف الجيران — Neighbor Discovery (ND)</h3>
+<p>مجموعة عمليات ورسائل في <bdi>IPv6</bdi> (<b><bdi>RFC 4861</bdi></b>) تعوّض في <bdi>IPv4</bdi>: <b>ARP</b> و ICMP Router Discovery و ICMP Redirect، وتسهّل إدارة الشبكة.</p>
+<svg viewBox="0 0 660 200" role="img" aria-label="رسائل Neighbor Discovery الخمس">
+<g font-size="12.5" text-anchor="middle" font-weight="bold">
+<rect x="20" y="10" width="110" height="180" rx="10" fill="#21845b"/><text x="75" y="105" fill="#fff">Host</text>
+<rect x="530" y="10" width="110" height="180" rx="10" fill="#243d83"/><text x="585" y="105" fill="#fff">Router /</text><text x="585" y="122" fill="#fff">Neighbor</text></g>
+<g font-size="12" text-anchor="middle" font-weight="bold">
+<line x1="132" y1="32" x2="526" y2="32" stroke="#21845b" stroke-width="2" marker-end="url(#mg)"/><text x="330" y="26" fill="#176746">RS — Router Solicitation</text>
+<line x1="526" y1="66" x2="134" y2="66" stroke="#3157c8" stroke-width="2" marker-end="url(#mb)"/><text x="330" y="60" fill="#243d83">RA — Router Advertisement (prefix, MTU, M/O flags)</text>
+<line x1="132" y1="100" x2="526" y2="100" stroke="#21845b" stroke-width="2" marker-end="url(#mg)"/><text x="330" y="94" fill="#176746">NS — Neighbor Solicitation</text>
+<line x1="526" y1="134" x2="134" y2="134" stroke="#3157c8" stroke-width="2" marker-end="url(#mb)"/><text x="330" y="128" fill="#243d83">NA — Neighbor Advertisement</text>
+<line x1="526" y1="170" x2="134" y2="170" stroke="#c44747" stroke-width="2" marker-end="url(#mr)"/><text x="330" y="164" fill="#a93434">Redirect — better next hop</text></g></svg>
+<table><tr><th>الرسالة</th><th>المرسل</th><th>الدور</th></tr>
+<tr><td dir="ltr" style="text-align:right"><b>RA</b></td><td>الموجّه</td><td>يعلن وجوده دورياً (بفاصل عشوائي لتجنب التزامن): عنوانه، صلاحيته كبوابة، البادئة، MTU، توفر <bdi>DHCPv6</bdi>. العلم <b>M</b> = العناوين من <bdi>DHCPv6</bdi>؛ العلم <b>O</b> = إعدادات أخرى غير العنوان من <bdi>DHCPv6</bdi></td></tr>
+<tr><td dir="ltr" style="text-align:right"><b>RS</b></td><td>المضيف</td><td>يطلب RA فوراً بدل انتظار الموعد؛ الرد يكون لهذا المضيف فقط</td></tr>
+<tr><td dir="ltr" style="text-align:right"><b>NS</b></td><td>أي عقدة</td><td>3 أهداف: معرفة عنوان الربط للجار (Multicast)، التحقق من عنوان معروف، التأكد أن العنوان الآلي فريد (Unicast)</td></tr>
+<tr><td dir="ltr" style="text-align:right"><b>NA</b></td><td>أي عقدة</td><td>رد على NS، أو إعلان تغيّر عنوان الربط</td></tr>
+<tr><td dir="ltr" style="text-align:right"><b>Redirect</b></td><td>الموجّه فقط</td><td>يخبر المضيف بقفزة تالية أفضل؛ يعالجه المضيف فقط</td></tr></table>
+<p><b>عمليات ND التسع:</b> اكتشاف الموجّه، اكتشاف البادئة، اكتشاف المعاملات (MTU، Hop limit)، الإعداد الآلي للعنوان، تحليل العنوان (<bdi>IPv6</bdi> ← عنوان الربط)، تحديد القفزة التالية، كشف عدم وصول الجار، <b>كشف العنوان المكرر (DAD)</b>، وظيفة إعادة التوجيه.</p>
+<div class="note"><b>تحديد القفزة التالية:</b> إذا كانت الوجهة في نفس الرابط ← القفزة التالية هي الوجهة نفسها. وإلا ← القفزة التالية هي الموجّه الافتراضي.</div>
+
+<h3>4.2 بروتوكول DHCP</h3>
+<p>بروتوكول من <b>طبقة التطبيق</b>، عميل/خادم فوق <b>UDP</b>، يوزّع العناوين من مجمّع (Pool). منفذ الخادم <b>67</b> ومنفذ العميل <b>68</b>. يعطي: قناع الشبكة (<bdi>Option 1)</bdi>، عنوان الموجّه (<bdi>Option 3)</bdi>، عنوان DNS (<bdi>Option 6)</bdi>، معرّف المورّد (<bdi>Option 43)</bdi>.</p>
+<svg viewBox="0 0 660 240" role="img" aria-label="عملية DORA في DHCP">
+<g font-size="12.5" text-anchor="middle" font-weight="bold">
+<rect x="20" y="10" width="120" height="220" rx="10" fill="#21845b"/><text x="80" y="110" fill="#fff">Client</text><text x="80" y="128" fill="#d1fae5" font-size="10.5">IP 0.0.0.0</text>
+<rect x="520" y="10" width="120" height="220" rx="10" fill="#243d83"/><text x="580" y="110" fill="#fff">DHCP server</text><text x="580" y="128" fill="#dbe4ff" font-size="10.5">172.16.32.12</text></g>
+<g font-size="12" text-anchor="middle" font-weight="bold">
+<line x1="142" y1="45" x2="516" y2="45" stroke="#21845b" stroke-width="2" marker-end="url(#mg)"/><text x="330" y="38" fill="#176746">1. Discover (broadcast)</text>
+<line x1="516" y1="95" x2="144" y2="95" stroke="#3157c8" stroke-width="2" marker-end="url(#mb)"/><text x="330" y="88" fill="#243d83">2. Offer: 192.16.32.51, lease 72 h</text>
+<line x1="142" y1="145" x2="516" y2="145" stroke="#21845b" stroke-width="2" marker-end="url(#mg)"/><text x="330" y="138" fill="#176746">3. Request (after gratuitous ARP)</text>
+<line x1="516" y1="195" x2="144" y2="195" stroke="#3157c8" stroke-width="2" marker-end="url(#mb)"/><text x="330" y="188" fill="#243d83">4. ACK: address bound</text></g>
+<text x="330" y="225" font-size="11" fill="#64748b" text-anchor="middle">dest IP 255.255.255.255 · dest MAC FFFFFFFFFFFF</text></svg>
+<table><tr><th>الرسالة</th><th>التفصيل</th></tr>
+<tr><td dir="ltr" style="text-align:right">1. <b>Discover</b></td><td>من العميل، بث للجميع للعثور على خادم؛ طولها 342 أو 576 بايت. المصدر <span class="en">0.0.0.0</span> (لا عنوان بعد)، الوجهة <span class="en">255.255.255.255</span> و MAC <span class="en">FFFFFFFFFFFF</span></td></tr>
+<tr><td dir="ltr" style="text-align:right">2. <b>Offer</b></td><td>من الخادم، بث، 342 بايت: العنوان المقترح + مدة الإيجار + معرّف الخادم. إذا وُجد أكثر من خادم يقبل العميل <b>أول</b> عرض</td></tr>
+<tr><td dir="ltr" style="text-align:right">3. <b>Request</b></td><td>العميل يرسل أولاً <b>Gratuitous ARP</b> ليتأكد ألا أحد يستعمل العنوان؛ إذا لم يرد أحد يبث قبوله</td></tr>
+<tr><td dir="ltr" style="text-align:right">4. <b>ACK</b></td><td>الخادم يسجل العميل ويربط العنوان بمدة الإيجار؛ لن يعطيه لغيره</td></tr>
+<tr><td dir="ltr" style="text-align:right">5. <b>NAK</b></td><td>طلب غير صالح أو المجمّع فارغ</td></tr>
+<tr><td dir="ltr" style="text-align:right">6. <b>Decline</b></td><td>العميل يرفض: الإعدادات غير صالحة أو أحدهم رد على Gratuitous ARP (العنوان مستعمل)</td></tr>
+<tr><td dir="ltr" style="text-align:right">7. <b>Release</b></td><td>العميل يحرر العنوان ويلغي بقية الإيجار</td></tr>
+<tr><td dir="ltr" style="text-align:right">8. <b>Inform</b></td><td>عميل بعنوان يدوي يطلب إعدادات أخرى فقط (مثل اسم النطاق)؛ الرد ACK بـ Unicast</td></tr></table>
+<p>الرسائل الأربع الأولى = <b>DORA</b>، والمجموع 8 رسائل. إذا كان الخادم في شبكة أخرى، يمكن أن يرسل <b>DHCP relay agent</b> الرسائل بـ Unicast.</p>
+<table><tr><th>المزايا</th><th>العيب</th></tr>
+<tr><td>إدارة مركزية للعناوين، إضافة عملاء بسهولة، إعادة استعمال العناوين، إعادة إعداد المجال من الخادم دون لمس العملاء</td><td>تعارض العناوين (IP conflict) ممكن</td></tr></table>
+
+<h3>4.3 بروتوكول ICMP</h3>
+<p>IP ليس فيه آلية للأخطاء والتحكم، فيعتمد على <b>ICMP</b> للإبلاغ عن الأخطاء واستعلامات الإدارة (مثلاً: الخدمة غير متوفرة، أو المضيف غير قابل للوصول). في كل الحالات: ICMP يأخذ <b>عنوان المصدر من الحزمة المحذوفة</b> ويبلّغه.</p>
+<table><tr><th>الرسالة</th><th>متى؟</th></tr>
+<tr><td dir="ltr" style="text-align:right"><b>Source quench</b></td><td>المستقبل أو الموجّه مزدحم ← يطلب من المصدر إبطاء الإرسال؛ إذا كان الموجّه المزدحم بعيداً تُرسل قفزة بقفزة</td></tr>
+<tr><td dir="ltr" style="text-align:right"><b>Parameter problem</b></td><td>Checksum المحسوب ≠ المستلم ← الحزمة تُحذف</td></tr>
+<tr><td dir="ltr" style="text-align:right"><b>Time exceeded</b></td><td>حقل <b>TTL وصل إلى 0</b>، أو ضاعت أجزاء فحُذفت الأجزاء المحتجزة</td></tr>
+<tr><td dir="ltr" style="text-align:right"><b>Destination unreachable</b></td><td>الوجهة غير قابلة للوصول (عطل رابط، عتاد، منفذ)؛ قد يرسلها المضيف نفسه لا الموجّه فقط</td></tr>
+<tr><td dir="ltr" style="text-align:right"><b>Redirection</b></td><td>يوجد طريق أفضل: المضيف يرسل عبر <bdi>R1</bdi>، و <bdi>R1</bdi> يمرر إلى <bdi>R2</bdi>، والمضيف يصل <bdi>R2</bdi> مباشرة ← <bdi>R1</bdi> يخبره بالإرسال إلى <bdi>R2</bdi>. ترسلها البوابات فقط لا المضيفات</td></tr></table>
+</section>
+
+<section class="card"><h2>5. بروتوكولات التوجيه: RPL و CORPL و CARP</h2>
+<h3>5.1 بروتوكول RPL</h3>
+<p><b>Routing Protocol for Low-Power and Lossy Networks:</b> بروتوكول توجيه <bdi>IPv6</bdi> لـ IoT وحّدته <b>IETF</b>، من نوع <b><bdi>Distance-vector</bdi></b>، يدعم عدة بروتوكولات ربط. يبني شجرة تسمى <b>DODAG</b> (Destination Oriented Directed Acyclic Graph) حسب <b>دالة هدف (Objective Function · OF)</b>: من كل ورقة طريق واحد فقط نحو الجذر، وكل الحركة تمر بالجذر.</p>
+<svg viewBox="0 0 660 245" role="img" aria-label="شجرة DODAG في RPL">
+<g stroke="#3157c8" stroke-width="1.8"><line x1="330" y1="50" x2="200" y2="100" marker-end="url(#mb)"/><line x1="330" y1="50" x2="460" y2="100" marker-end="url(#mb)"/><line x1="200" y1="118" x2="120" y2="168" marker-end="url(#mb)"/><line x1="200" y1="118" x2="270" y2="168" marker-end="url(#mb)"/><line x1="460" y1="118" x2="520" y2="168" marker-end="url(#mb)"/></g>
+<g stroke="#21845b" stroke-width="1.8" stroke-dasharray="5 4"><line x1="600" y1="200" x2="530" y2="185" marker-end="url(#mg)"/></g>
+<rect x="290" y="15" width="80" height="34" rx="8" fill="#243d83"/>
+<g fill="#c87521"><circle cx="200" cy="112" r="13"/><circle cx="460" cy="112" r="13"/></g>
+<g fill="#21845b"><circle cx="120" cy="180" r="11"/><circle cx="270" cy="180" r="11"/><circle cx="520" cy="180" r="11"/></g>
+<circle cx="615" cy="205" r="11" fill="#fff" stroke="#21845b" stroke-width="2"/>
+<g font-size="12" text-anchor="middle" font-weight="bold"><text x="330" y="37" fill="#fff">Root</text>
+<text x="110" y="85" fill="#243d83">DIO spreads down</text>
+<text x="600" y="235" fill="#176746" font-size="11">new node</text></g>
+<g font-size="11.5" fill="#334155" text-anchor="middle"><text x="460" y="215">DIS → join request</text><text x="330" y="215">DAO-ACK ← confirm</text></g></svg>
+<table><tr><th>الرسالة</th><th>الدور</th></tr>
+<tr><td dir="ltr" style="text-align:right"><b>DIO</b> (DODAG Information Object)</td><td>كل عقدة تعلن نفسها في البداية؛ المعلومات تنتشر فتُبنى الشجرة تدريجياً</td></tr>
+<tr><td dir="ltr" style="text-align:right"><b>DIS</b> (DODAG Information Solicitation)</td><td>عقدة جديدة تطلب الانضمام</td></tr>
+<tr><td dir="ltr" style="text-align:right"><b><bdi>DAO-ACK</bdi></b></td><td>الجذر يؤكد الانضمام</td></tr></table>
+<p>مصمم للمنازل والمباني والشبكة الكهربائية الذكية والمدن الذكية: من عشرات إلى آلاف العقد في شبكة LLN واحدة.</p>
+<h3>5.2 بروتوكول CORPL</h3>
+<p><b>Cognitive RPL:</b> امتداد لـ RPL للشبكات الإدراكية، بنفس طوبولوجيا DODAG، مع تعديلين: <b>(1) التمرير الانتهازي (Opportunistic forwarding)</b> للحزم بين العقد، <b>(2) كل عقدة تحفظ مجموعة مُمرِّرين (Forwarding set)</b> بدل الآباء فقط، وتحدّثها عند الجيران برسائل DIO.</p>
+<h3>5.3 بروتوكول CARP</h3>
+<p><b>Channel-Aware Routing Protocol:</b> توجيه موزّع للاتصال <b>تحت الماء</b>، بحزم خفيفة تناسب IoT. وظيفتان: <b>تهيئة الشبكة</b> و<b>تمرير البيانات</b>. عيبه: لا يحفظ البيانات المجمّعة سابقاً، فلا يفيد التطبيقات التي تتغير بياناتها كثيراً. <b><bdi>E-CARP</bdi></b> يعالج ذلك: العقدة المصرف (Sink) تحفظ البيانات الحسية المستلمة سابقاً.</p>
+<table><tr><th></th><th dir="ltr" style="text-align:right">RPL</th><th dir="ltr" style="text-align:right">CORPL</th><th dir="ltr" style="text-align:right">CARP</th></tr>
+<tr><td>البيئة</td><td>LLN (منزل، مدينة)</td><td>شبكات إدراكية</td><td>تحت الماء</td></tr>
+<tr><td>البنية</td><td>DODAG، طريق واحد للجذر</td><td>DODAG + مجموعة مُمرِّرين</td><td>موزّع</td></tr>
+<tr><td>الميزة</td><td>معيار IETF</td><td>تمرير انتهازي</td><td>حزم خفيفة، واعٍ بالقناة</td></tr></table>
+</section>
+
+<section class="card"><h2>ورقة المراجعة السريعة</h2>
+<table><tr><th>المفهوم</th><th>الفكرة الأساسية</th></tr>
+<tr><td dir="ltr" style="text-align:right">WirelessHART</td><td><bdi dir="ltr">2.4 GHz</bdi>، Flat mesh (مصدر + مكرر)، TDMA بـ <bdi dir="ltr">10 ms</bdi>، FHSS على 15 قناة ← 1500 اتصال/ثانية.</td></tr>
+<tr><td dir="ltr" style="text-align:right">Bluetooth</td><td><bdi dir="ltr">2.4 GHz</bdi>، <bdi dir="ltr">50–150 m</bdi>، <bdi dir="ltr">3 Mbps</bdi>؛ جهازان فقط في كل مرة.</td></tr>
+<tr><td dir="ltr" style="text-align:right">BLE</td><td>نائم إلا عند الاتصال؛ سيد/تابع؛ إطارات Advertising و Data.</td></tr>
+<tr><td dir="ltr" style="text-align:right"><bdi>Z-Wave</bdi></td><td><bdi dir="ltr">≈ 900 MHz</bdi>، <bdi dir="ltr">30–100 m</bdi>، <bdi dir="ltr">100 kbps</bdi>، Mesh، أتمتة المنزل.</td></tr>
+<tr><td dir="ltr" style="text-align:right">ZigBee</td><td>802.15.4، <bdi dir="ltr">2.4 GHz</bdi>، <bdi dir="ltr">10–100 m</bdi>، <bdi dir="ltr">250 kbps</bdi>؛ Coordinator + Router + End device.</td></tr>
+<tr><td dir="ltr" style="text-align:right">LoRaWAN</td><td>مشغّل واحد، <bdi dir="ltr">2–5 km</bdi> مدينة و <bdi dir="ltr">15 km</bdi> ضواحي، <bdi dir="ltr">0.3–50 kbps</bdi>.</td></tr>
+<tr><td dir="ltr" style="text-align:right"><bdi>DASH7</bdi></td><td><bdi>ISO 18000-7</bdi>، <bdi dir="ltr">433/868/916 MHz</bdi>، <bdi dir="ltr">30 µA</bdi>، ثانية واحدة، <bdi dir="ltr">100–500 m</bdi>، BLAST، <bdi>Tag-to-tag</bdi>.</td></tr>
+<tr><td dir="ltr" style="text-align:right">BLAST</td><td dir="ltr" style="text-align:right">Bursty · Light (≤ 256 B) · Asynchronous · Stealth · Transitive.</td></tr>
+<tr><td dir="ltr" style="text-align:right"><bdi>IPv4</bdi></td><td>32 بت، 4 ثُمانيات بنقاط، حوالي 4.3 مليار؛ 66 = 01000010.</td></tr>
+<tr><td dir="ltr" style="text-align:right"><bdi>IPv6</bdi></td><td>128 بت، 8 حقول × 16 بت بنقطتين، <span class="en">3.4 × 10³⁸</span>؛ IPsec، Flow label، بلا Checksum، Multicast.</td></tr>
+<tr><td>الانتقال</td><td dir="ltr" style="text-align:right">Dual stacking · Tunneling · NAT.</td></tr>
+<tr><td dir="ltr" style="text-align:right">6LoWPAN</td><td><bdi>IPv6</bdi> خفيف فوق 802.15.4، <bdi dir="ltr">250 kbps</bdi>، <bdi>RFC 6282</bdi>؛ هجمات على كل الطبقات.</td></tr>
+<tr><td dir="ltr" style="text-align:right">6TiSCH</td><td>IETF؛ <bdi>IPv6</bdi> فوق TSCH من 802.15.4e (فترات زمنية + قفز قنوات).</td></tr>
+<tr><td dir="ltr" style="text-align:right">ND</td><td><bdi>RFC 4861</bdi>؛ يعوض ARP؛ RA · RS · NS · NA · Redirect؛ العلمان M و O؛ DAD.</td></tr>
+<tr><td dir="ltr" style="text-align:right">DHCP</td><td>UDP، المنفذان 67 (خادم) و 68 (عميل)؛ <bdi>DORA + NAK</bdi>, Decline, Release, Inform.</td></tr>
+<tr><td dir="ltr" style="text-align:right">ICMP</td><td dir="ltr" style="text-align:right">Source quench · Parameter problem · Time exceeded (<bdi>TTL = 0)</bdi> · Unreachable · Redirect.</td></tr>
+<tr><td dir="ltr" style="text-align:right">RPL</td><td>IETF، <bdi>Distance-vector</bdi>، DODAG حسب OF؛ DIO · DIS · <bdi>DAO-ACK</bdi>.</td></tr>
+<tr><td dir="ltr" style="text-align:right">CORPL</td><td>RPL إدراكي؛ تمرير انتهازي + مجموعة مُمرِّرين.</td></tr>
+<tr><td dir="ltr" style="text-align:right">CARP</td><td>تحت الماء؛ تهيئة + تمرير؛ لا يحفظ البيانات القديمة ← <bdi>E-CARP</bdi>.</td></tr></table>
+</section>
+</main><footer>تم إعداد هذا الملخص اعتماداً على ملف IOT protocols.pdf المرفق في مشروع Overleaf للمقياس.</footer>
+<script src="web.js"></script></body></html>

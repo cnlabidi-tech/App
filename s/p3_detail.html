@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ملخص الجزء 3 | Clock Synchronization Labs</title>
+<style>
+
+:root{--ink:#172033;--muted:#64748b;--bg:#f3f6fb;--card:#fff;--blue:#3157c8;--green:#21845b;--orange:#c87521;--red:#c44747;--line:#dce4ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.85}header{background:linear-gradient(125deg,#15254a,#344fa6 60%,#087f8c);color:white;padding:36px 20px;text-align:center}header h1{font-size:clamp(25px,4vw,39px);margin:0}header p{margin:5px;color:#e0eaff}.tag{display:inline-block;border:1px solid #ffffff70;border-radius:25px;padding:3px 13px;font-size:13px}main{max-width:1050px;margin:24px auto;padding:0 16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:17px 0;box-shadow:0 5px 18px #2538580a}h2{font-size:23px;margin:0 0 12px;color:#243d83;border-bottom:2px solid #e7edfa;padding-bottom:8px}h3{font-size:18px;margin:18px 0 8px;color:#245e79}.en{direction:ltr;unicode-bidi:embed;display:inline-block;color:#3655a6;font-weight:bold}.lead{font-size:17px;color:#334155}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}.mini{background:#f7f9fd;border:1px solid var(--line);padding:13px;border-radius:12px}.mini b{color:#29499a}.note,.warn,.good{padding:12px 15px;border-radius:9px;margin:13px 0}.note{background:#eef5ff;border-right:4px solid var(--blue)}.warn{background:#fff6ed;border-right:4px solid var(--orange)}.good{background:#effaf4;border-right:4px solid var(--green)}.flow{display:flex;align-items:stretch;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}.node{background:#edf2ff;border:1px solid #b9c8f4;border-radius:11px;padding:11px;text-align:center;min-width:125px;flex:1}.node strong{display:block;color:#2848a0}.arrow{align-self:center;color:#7585aa;font-size:22px}svg{max-width:100%;height:auto;display:block;margin:12px auto;direction:ltr;unicode-bidi:isolate}.caption{text-align:center;color:var(--muted);font-size:13px}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:9px;text-align:right;vertical-align:top}th{background:#eaf0ff;color:#263f86}tr:nth-child(even) td{background:#fafcff}ul,ol{padding-right:24px}li{margin:5px 0}footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}@media(max-width:600px){.card{padding:16px}table{font-size:12px}th,td{padding:6px}}@media print{body{background:white}.card{box-shadow:none;break-inside:avoid}header{print-color-adjust:exact}.note,.warn,.good,th{print-color-adjust:exact}}
+
+bdi{white-space:nowrap}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3157c8"/></marker>
+<marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c44747"/></marker>
+<marker id="mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c87521"/></marker>
+<marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#21845b"/></marker>
+</defs></svg><header><h1>الجزء 3: مزامنة الساعات والأمن بـ <bdi>ESP32</bdi></h1><p>IoT Practical Lab: Clock Synchronization, Time Processing and Security · Lab: ESP-NOW Time Synchronization</p><span class="tag">IoT Application Development and Deployment · ملخص للفهم مع المخططات</span></header><main>
+
+<section class="card"><h2>خريطة الجزء — Big Picture</h2>
+<p class="lead">في الجزء 2 لاحظنا أن <span class="en">esp32_millis</span> يختلف عن ساعة الحاسوب. هنا نعالج السؤال: كيف نجعل عدة أجهزة تتفق على <b>نفس الوقت</b>، وكيف نحمي هذا الاتفاق من المهاجم؟</p>
+<table><tr><th></th><th>المخبر أ: <bdi>ESP32_IoT_Lab</bdi> (أ. لعويد)</th><th>المخبر ب: <bdi>lab03</bdi> (<bdi>ESP-NOW)</bdi></th></tr>
+<tr><td>المدة</td><td>3 ساعات، أفواج من 2–3 طلاب</td><td>حصة مخبرية + تقرير ≤ 8 صفحات</td></tr>
+<tr><td>البيئة</td><td dir="ltr" style="text-align:right">Arduino IDE</td><td dir="ltr" style="text-align:right"><bdi>ESP-IDF v5.x</bdi></td></tr>
+<tr><td>الأجهزة</td><td>3 لوحات <bdi>ESP32</bdi> (A خادم الوقت، B عميل، C مختبر الأمن) + 2 LED</td><td>2 لوحة <bdi>ESP32</bdi> (Master و Slave) + راسم إشارة (Oscilloscope)</td></tr>
+<tr><td>النقل</td><td><b>UDP</b> عبر شبكة <bdi>Wi-Fi</bdi> معزولة</td><td><b><bdi>ESP-NOW</bdi></b> (بلا نقطة وصول)</td></tr>
+<tr><td>الطريقة</td><td>بسيطة ← رباعية الطوابع (شبيهة NTP) ← مؤمَّنة بـ HMAC</td><td>Master يبث وقته، Slave يحسب الإزاحة</td></tr></table>
+<div class="grid">
+<div class="mini"><b>I · الساعات المحلية</b><br>Offset و Drift.</div>
+<div class="mini"><b>II · المزامنة</b><br>بسيطة ثم رباعية الطوابع.</div>
+<div class="mini"><b>III–IV · أحداث موزعة وحِمل</b><br>إضاءة LED متزامنة، أثر المعالجة.</div>
+<div class="mini"><b>V–VI · الأمن والأداء</b><br>تلاعب، إعادة إرسال، HMAC، مقارنة.</div>
+</div></section>
+
+<section class="card"><h2>1. فهم الساعات المحلية — Understanding Local Clocks</h2>
+<p><b>التمرين 1:</b> رفع برنامج يطبع <span class="en">esp_timer_get_time()</span> كل ثانية على A و B وتشغيلهما في لحظتين مختلفتين. هذا المؤقت يعطي <b>الميكروثواني المنقضية منذ تهيئة المؤقت عند الإقلاع</b>، لا التوقيت العالمي UTC.</p>
+<div class="note" style="text-align:center;font-size:18px"><span class="en">C_i(t) = α_i · t + β_i</span></div>
+<ul><li><span class="en">α_i</span>: <b>معدل الساعة (Clock rate)</b>؛ إذا اختلف عن 1 ← انحراف <b>Drift</b>.</li>
+<li><span class="en">β_i</span>: <b>الإزاحة الابتدائية (Initial offset)</b>.</li></ul>
+<svg viewBox="0 0 660 230" role="img" aria-label="الإزاحة والانحراف">
+<line x1="60" y1="200" x2="620" y2="200" stroke="#243d83" stroke-width="2" marker-end="url(#mb)"/>
+<line x1="60" y1="200" x2="60" y2="15" stroke="#243d83" stroke-width="2" marker-end="url(#mb)"/>
+<g font-size="12.5" font-weight="bold"><text x="560" y="220" fill="#243d83">real time</text><text x="70" y="22" fill="#243d83">clock time</text></g>
+<line x1="60" y1="200" x2="540" y2="80" stroke="#21845b" stroke-width="3"/><text x="548" y="84" font-size="13" fill="#176746" font-weight="bold">Reference</text>
+<line x1="60" y1="160" x2="540" y2="40" stroke="#3157c8" stroke-width="3"/><text x="548" y="44" font-size="13" fill="#243d83" font-weight="bold">Offset (β ≠ 0)</text>
+<line x1="60" y1="160" x2="470" y2="15" stroke="#c44747" stroke-width="3"/><text x="400" y="18" font-size="13" fill="#a93434" font-weight="bold">Drift (α ≠ 1)</text>
+<line x1="300" y1="140" x2="300" y2="100" stroke="#c87521" stroke-width="2" marker-end="url(#mo)"/><text x="310" y="125" font-size="12" fill="#a85e17">constant gap</text></svg>
+<p class="caption">الإزاحة = فرق ثابت بين خطين متوازيين. الانحراف = ميل مختلف، فيكبر الفرق مع الزمن.</p>
+<div class="note"><b>أسئلة التمرين 1 وأجوبتها:</b><br>
+<b>لماذا تختلف الطوابع الزمنية؟</b> لأن كل لوحة بدأت العدّ من الصفر لحظة إقلاعها، فبينهما <b>إزاحة</b> تساوي فرق لحظتي التشغيل، ويضاف إليها انحراف بلورة كل لوحة.<br>
+<b>قارن <span class="en">millis()</span> و <span class="en">micros()</span> و <span class="en">esp_timer_get_time()</span>:</b> الثلاثة تعدّ منذ الإقلاع. <span class="en">millis()</span> بالميلي ثانية (دقة أقل)، <span class="en">micros()</span> بالميكروثانية، و <span class="en">esp_timer_get_time()</span> بالميكروثانية على 64 بت (<span class="en">int64_t</span>) فلا يفيض عملياً.<br>
+<b>هل يمكن لساعتين بنفس التردد أن تعطيا قراءتين مختلفتين؟</b> نعم: نفس <span class="en">α</span> لكن <span class="en">β</span> مختلف = إزاحة ثابتة.<br>
+<b>الفرق بين Offset و Drift:</b> الإزاحة <b>فرق في القراءة</b> في لحظة معينة؛ الانحراف <b>فرق في السرعة</b> يجعل الإزاحة تتغير مع الزمن.</div>
+<div class="good"><b>أرقام واقعية (من مخبر <bdi>ESP-NOW)</bdi>:</b> البلورات لها تفاوت تردد بعشرات <b>أجزاء من المليون (ppm)</b>، أي انحراف عشرات الميكروثواني كل ثانية، أي <b>عدة ثوانٍ في اليوم</b>. دون تصحيح، عقدتان متطابقتان اسمياً تتباعدان باستمرار.</div>
+<h3>لماذا نزامن الساعات؟</h3>
+<p>الأنظمة المدمجة الموزعة تحتاج <b>مفهوماً مشتركاً للوقت</b>: أخذ عينات متزامن في شبكات الحساسات، ختم زمني متسق للأحداث للدمج لاحقاً، الوصول للوسط بتقسيم الزمن (TDMA)، وتشغيل منسَّق.</p>
+</section>
+
+<section class="card"><h2>2. مزامنة الساعات — Clock Synchronization</h2>
+<h3>2.1 التمرين 2: المزامنة البسيطة — Simple Synchronization</h3>
+<p>B يرسل طلب UDP إلى A، وA يرد بطابعه الزمني الحالي. يقدّر B الإزاحة:</p>
+<div class="note" style="text-align:center;font-size:17px"><span class="en">θ = T_server − T_client,receive</span> &nbsp;·&nbsp; <span class="en">C_sync(t) = C_local(t) + θ</span></div>
+<p>في الكود: <span class="en">synchronizedTime()</span> يعيد <span class="en">esp_timer_get_time() + clockOffset</span>.</p>
+<div class="warn"><b>لماذا يُحرّف تأخير الشبكة هذا التقدير؟</b> لأن <span class="en">T_server</span> كُتب لحظة الإرسال، وعندما يصل إلى B تكون قد مرت مدة النقل. فالإزاحة المحسوبة <b>أصغر من الحقيقية</b> بمقدار التأخير أحادي الاتجاه، والطريقة لا تقيس هذا التأخير أصلاً.</div>
+
+<h3>2.2 التمرين 3: المزامنة رباعية الطوابع (شبيهة NTP) — Four-Timestamp Synchronization</h3>
+<svg viewBox="0 0 660 260" role="img" aria-label="تبادل الطوابع الأربعة">
+<g font-size="14" text-anchor="middle" font-weight="bold">
+<rect x="40" y="8" width="140" height="38" rx="10" fill="#243d83"/><text x="110" y="32" fill="#fff">Client B</text>
+<rect x="480" y="8" width="140" height="38" rx="10" fill="#21845b"/><text x="550" y="32" fill="#fff">Server A</text></g>
+<g stroke="#9aa3b5" stroke-width="2" stroke-dasharray="4 4"><line x1="110" y1="48" x2="110" y2="245"/><line x1="550" y1="48" x2="550" y2="245"/></g>
+<line x1="112" y1="75" x2="546" y2="125" stroke="#3157c8" stroke-width="2.5" marker-end="url(#mb)"/>
+<rect x="545" y="125" width="10" height="45" fill="#c87521"/>
+<line x1="546" y1="170" x2="114" y2="220" stroke="#21845b" stroke-width="2.5" marker-end="url(#mg)"/>
+<g font-size="14" font-weight="bold"><text x="85" y="80" fill="#243d83" text-anchor="end">T1</text><text x="575" y="130" fill="#243d83">T2</text><text x="575" y="172" fill="#176746">T3</text><text x="85" y="225" fill="#176746" text-anchor="end">T4</text></g>
+<g font-size="12.5" text-anchor="middle"><text x="330" y="90" fill="#243d83">Request</text><text x="330" y="188" fill="#176746">Response (T1, T2, T3)</text><text x="610" y="152" fill="#a85e17" font-weight="bold">P</text></g></svg>
+<table><tr><th>الطابع</th><th>المعنى</th><th>ساعة من؟</th></tr>
+<tr><td dir="ltr" style="text-align:right"><b><bdi>T1</bdi></b></td><td>العميل يرسل الطلب</td><td dir="ltr" style="text-align:right">B</td></tr>
+<tr><td dir="ltr" style="text-align:right"><b><bdi>T2</bdi></b></td><td>الخادم يستقبل الطلب</td><td dir="ltr" style="text-align:right">A</td></tr>
+<tr><td dir="ltr" style="text-align:right"><b><bdi>T3</bdi></b></td><td>الخادم يرسل الرد</td><td dir="ltr" style="text-align:right">A</td></tr>
+<tr><td dir="ltr" style="text-align:right"><b><bdi>T4</bdi></b></td><td>العميل يستقبل الرد</td><td dir="ltr" style="text-align:right">B</td></tr></table>
+<div class="note" style="font-size:16px;direction:ltr;text-align:center"><span class="en">θ = [(T2 − T1) + (T3 − T4)] / 2</span> &nbsp; offset<br><span class="en">δ = (T4 − T1) − (T3 − T2)</span> &nbsp; round-trip network delay<br><span class="en">P = T3 − T2</span> &nbsp; server processing time<br><span class="en">D = δ / 2</span> &nbsp; <bdi>one-way delay</bdi> (symmetric paths)</div>
+<ul><li><b>θ:</b> الإزاحة المقدرة.</li>
+<li><b>δ:</b> تأخير الذهاب والإياب في الشبكة = الزمن الكلي عند العميل ناقص زمن المعالجة عند الخادم.</li>
+<li><b>P:</b> زمن المعالجة في الخادم.</li>
+<li><b>D:</b> التأخير أحادي الاتجاه، بافتراض أن طريقي الذهاب والإياب <b>متناظران</b>.</li></ul>
+<div class="good"><b>لماذا تنجح؟</b> كل فرق من الفرقين <span class="en">(T2−T1)</span> و <span class="en">(T3−T4)</span> فيه الإزاحة زائد أو ناقص تأخير الطريق. عند جمعهما والقسمة على 2 <b>يُلغى التأخير</b> إذا كان الطريقان متساويين. ولأن <span class="en">T3−T2</span> يُطرح من δ، فـ <b>زمن معالجة الخادم لا يفسد التقدير</b>.</div>
+<div class="warn"><b>قواعد التنفيذ:</b> استعمل <b>طوابع محلية خام</b> للقياسات الأربعة (لا الوقت المصحح). التقط الطوابع أقرب ما يمكن لعمليات الإرسال والاستقبال. زامن كل 10 ثوانٍ في التشغيل العادي. نفّذ <b>معرّفات للطلبات</b>، <b>مهلات</b> للرد، وارفض الردود غير المتسقة.</div>
+
+<h3>التمرين العددي — مع خطوات الحل</h3>
+<p><b>المعطيات:</b> <span class="en">T1 = 1000</span>، <span class="en">T2 = 1150</span>، <span class="en">T3 = 1170</span>، <span class="en">T4 = 1100</span> (ms). المطلوب: θ و δ و P و D.</p>
+<table><tr><th>الخطوة</th><th>الصيغة</th><th>التعويض</th><th>النتيجة</th></tr>
+<tr><td>1. الفرق الأول</td><td dir="ltr" style="text-align:right"><span class="en">T2 − T1</span></td><td dir="ltr" style="text-align:right"><span class="en">1150 − 1000</span></td><td dir="ltr" style="text-align:right"><b>150</b></td></tr>
+<tr><td>2. الفرق الثاني</td><td dir="ltr" style="text-align:right"><span class="en">T3 − T4</span></td><td dir="ltr" style="text-align:right"><span class="en">1170 − 1100</span></td><td dir="ltr" style="text-align:right"><b>70</b></td></tr>
+<tr><td>3. الإزاحة θ</td><td dir="ltr" style="text-align:right"><span class="en">(150 + 70) / 2</span></td><td dir="ltr" style="text-align:right"><span class="en">220 / 2</span></td><td dir="ltr" style="text-align:right"><b>110 ms</b></td></tr>
+<tr><td>4. الزمن الكلي عند B</td><td dir="ltr" style="text-align:right"><span class="en">T4 − T1</span></td><td dir="ltr" style="text-align:right"><span class="en">1100 − 1000</span></td><td dir="ltr" style="text-align:right"><b>100</b></td></tr>
+<tr><td>5. المعالجة P</td><td dir="ltr" style="text-align:right"><span class="en">T3 − T2</span></td><td dir="ltr" style="text-align:right"><span class="en">1170 − 1150</span></td><td dir="ltr" style="text-align:right"><b>20 ms</b></td></tr>
+<tr><td>6. التأخير δ</td><td dir="ltr" style="text-align:right"><span class="en">100 − 20</span></td><td>—</td><td dir="ltr" style="text-align:right"><b>80 ms</b></td></tr>
+<tr><td>7. أحادي الاتجاه D</td><td dir="ltr" style="text-align:right"><span class="en">δ / 2</span></td><td dir="ltr" style="text-align:right"><span class="en">80 / 2</span></td><td dir="ltr" style="text-align:right"><b>40 ms</b></td></tr></table>
+<div class="good"><b>تحقق:</b> ساعة A متقدمة على B بـ 110 ms. الطلب: B أرسل عند 1000 (على ساعة <bdi>A = 1110)</bdi>، وصل بعد 40 ms ← 1150 على ساعة A ✓. الرد: A أرسل عند 1170 (على ساعة <bdi>B = 1060)</bdi>، وصل بعد 40 ms ← 1100 على ساعة B ✓.</div>
+</section>
+
+<section class="card"><h2>3. أحداث موزعة متزامنة — Synchronized Distributed Events</h2>
+<p><b>التمرين 4: إضاءة LED متزامنة.</b> وصّل <b><bdi>GPIO 23</bdi></b> لكل لوحة <bdi>ESP32</bdi> إلى LED عبر مقاومة <b>220 Ω</b> (المهبط إلى الأرض). A يبث طابعاً زمنياً <b>مستقبلياً</b> للتفعيل:</p>
+<div class="note" style="text-align:center;font-size:17px"><span class="en">T_event = T_server + 5 000 000 µs</span> &nbsp;(5 s)</div>
+<p>كل جهاز يشعل LED عندما تبلغ ساعته المنطقية الطابع: <span class="en">if (!activated &amp;&amp; synchronizedTime() &gt;= eventTime)</span> ← <span class="en">digitalWrite(23, HIGH)</span>. على A، الساعة المنطقية هي الساعة المرجعية. كرر قبل المزامنة وبعدها، واستعمل كاميرا بطيئة الحركة أو محلل منطقي (Logic analyzer).</p>
+<svg viewBox="0 0 660 170" role="img" aria-label="الأمر الفوري مقابل الحدث المجدول">
+<g font-size="12.5" text-anchor="middle">
+<rect x="5" y="5" width="315" height="160" rx="12" fill="#fff0ed" stroke="#c44747"/><text x="162" y="28" fill="#a93434" font-weight="bold" font-size="14">Immediate "LED ON now"</text>
+<text x="162" y="60" fill="#334155">B receives after d₁</text><text x="162" y="82" fill="#334155">C receives after d₂ ≠ d₁</text><text x="162" y="104" fill="#334155">+ processing differences</text>
+<text x="162" y="140" fill="#a93434" font-weight="bold">LEDs NOT simultaneous</text>
+<rect x="340" y="5" width="315" height="160" rx="12" fill="#effaf4" stroke="#21845b"/><text x="497" y="28" fill="#176746" font-weight="bold" font-size="14">Scheduled "LED ON at T_event"</text>
+<text x="497" y="60" fill="#334155">message only needs to arrive</text><text x="497" y="82" fill="#334155">before T_event (5 s margin)</text><text x="497" y="104" fill="#334155">each node fires on its synced clock</text>
+<text x="497" y="140" fill="#176746" font-weight="bold">simultaneous (± sync error)</text></g></svg>
+<div class="note"><b>أسئلة التمرين 4 وأجوبتها:</b><br>
+<b>هل يضمن الأمر الفوري التنفيذ المتزامن؟</b> لا، لأن كل جهاز يستقبله بعد تأخير مختلف (شبكة، طوابير، جدولة).<br>
+<b>لماذا نجدول حدثاً مستقبلياً؟</b> لأن التأخير لم يعد يهم: يكفي أن تصل الرسالة قبل الموعد، وكل جهاز ينفّذ حسب ساعته المتزامنة، فيصبح الخطأ هو خطأ المزامنة فقط.<br>
+<b>ماذا لو ضاعت رسالة مزامنة؟</b> يستمر الجهاز بآخر إزاحة معروفة، لكن الانحراف يتراكم حتى المزامنة التالية فيكبر الخطأ. ولو ضاعت رسالة الحدث نفسها، لا يشتعل LED ذلك الجهاز أبداً.</div>
+</section>
+
+<section class="card"><h2>4. أثر حِمل التطبيق — Impact of Application Load</h2>
+<p><b>التمرين 5:</b> إدخال دالة حِمل حسابي <span class="en">applicationLoad(ms)</span> (حلقة جذور تربيعية + <span class="en">delay(1)</span>) بين استقبال الخادم وإرساله الرد.</p>
+<table><tr><th>التجربة</th><th>حِمل الخادم</th><th>حِمل العميل</th></tr>
+<tr><td dir="ltr" style="text-align:right"><bdi>E1</bdi></td><td>لا شيء</td><td>لا شيء</td></tr><tr><td dir="ltr" style="text-align:right"><bdi>E2</bdi></td><td dir="ltr" style="text-align:right">10 ms</td><td>لا شيء</td></tr>
+<tr><td dir="ltr" style="text-align:right"><bdi>E3</bdi></td><td dir="ltr" style="text-align:right">50 ms</td><td>لا شيء</td></tr><tr><td dir="ltr" style="text-align:right"><bdi>E4</bdi></td><td dir="ltr" style="text-align:right">100 ms</td><td>لا شيء</td></tr>
+<tr><td dir="ltr" style="text-align:right"><bdi>E5</bdi></td><td>لا شيء</td><td dir="ltr" style="text-align:right">100 ms</td></tr><tr><td dir="ltr" style="text-align:right"><bdi>E6</bdi></td><td dir="ltr" style="text-align:right">100 ms</td><td dir="ltr" style="text-align:right">100 ms</td></tr></table>
+<p>100 تبادل لكل إعداد بفترة أقصر (مثلاً 200 ms، دون تداخل الطلبات). لحِمل العميل: مهمة FreeRTOS متزامنة مع توثيق الأولوية والنواة. تُسجَّل: الإزاحة، RTT، زمن المعالجة، الانحراف المعياري، أقصى تأخير، والخطأ المقاس مستقلاً.</p>
+<div class="note"><b>أسئلة التمرين 5 وأجوبتها:</b><br>
+<b>هل يزيد زمن المعالجة خطأ المزامنة بالضرورة؟</b> لا، <b>حِمل الخادم</b> بين <bdi>T2</bdi> و <bdi>T3</bdi> يُقاس ويُطرح، فلا يؤثر على θ. لكن الحِمل الذي يؤخر <b>التقاط</b> الطوابع (مثلاً بين وصول الحزمة فعلياً وقراءة <bdi>T4</bdi> عند عميل مشغول) يدخل خطأً لا يُرى.<br>
+<b>كيف تعوّض الطريقة رباعية الطوابع معالجة الخادم؟</b> بطرح <span class="en">P = T3 − T2</span> من الزمن الكلي، فلا يُحسب كأنه تأخير شبكة.<br>
+<b>أثر التأخيرات غير المتناظرة؟</b> الصيغة تفترض ذهاباً = إياباً. إذا اختلفا، يظهر خطأ في θ يساوي <b>نصف فرق التأخيرين</b>، ولا يمكن كشفه من الطوابع الأربعة وحدها.<br>
+<b>الدقة (Precision) مقابل الصحة (Accuracy):</b> Precision = تكرارية النتائج (انحراف معياري صغير)؛ Accuracy = القرب من القيمة الحقيقية. نتائج متقاربة جداً قد تكون كلها خاطئة بنفس الانحياز (مثل التأخير غير المتناظر).</div>
+</section>
+
+<section class="card"><h2>5. أمن مزامنة الساعات — Security of Clock Synchronization</h2>
+<div class="warn">كل اختبارات الأمن تُجرى فقط على أجهزة الفوج المصرح بها في <b>شبكة مخبرية معزولة</b> (تذكّر: التفويض هو ما يفصل الاختبار الأخلاقي عن الهجوم).</div>
+<h3>5.1 التمرين 6: التلاعب بالطابع الزمني — Timestamp Manipulation</h3>
+<p>C يعمل كمصدر وقت اختباري يعيد طوابع معدّلة عمداً: <span class="en">T_false = T_correct + Δ</span> (يعدّل <bdi>T2</bdi> و <bdi>T3</bdi> معاً بشكل متسق). القيم: <bdi>A1 = +1 s</bdi>، <bdi>A2 = +10 s</bdi>، <bdi>A3 = +60 s</bdi>، <bdi>A4</bdi> = −60 s، <bdi>A5 = +300 s</bdi>. نلاحظ الأثر على جدولة الأحداث وإضاءة LED والسجلات.</p>
+<div class="note"><b>النتيجة المتوقعة:</b> العميل يقبل الإزاحة الكاذبة فتتحرك ساعته بـ Δ، فتُنفَّذ الأحداث المجدولة مبكراً أو متأخراً (أو تبدو منقضية فوراً)، وتصبح السجلات بطوابع خاطئة.</div>
+<h3>5.2 التمرين 7: هجوم إعادة الإرسال — Replay Attack</h3>
+<p>إعادة إرسال رد صالح سُجِّل سابقاً. هل يقبل العميل رسالة قديمة؟</p>
+<div class="warn"><b>الأصالة لا تعني الحداثة:</b> الرسالة القديمة <b>أصلية فعلاً</b> (صادرة من الخادم الحقيقي)، فالتوقيع أو MAC وحده يقبلها. ما ينقص هو إثبات أنها <b>جديدة وتخص هذا الطلب</b>، وتوفّره <b>Nonce</b> جديدة لكل طلب.</div>
+<h3>5.3 التمرين 8: المزامنة المؤمّنة — Secure Synchronization</h3>
+<p><b><bdi>HMAC-SHA256</bdi></b> بمفتاح سري مشترك مسبقاً ومع <b>Nonce عشوائية جديدة لكل طلب</b>. الخادم يوقّع تسلسلاً موحّداً (Canonical serialization) لحقول الرد:</p>
+<svg viewBox="0 0 660 120" role="img" aria-label="بنية الرسالة المؤمّنة">
+<g font-size="13" text-anchor="middle" font-weight="bold">
+<rect x="10" y="15" width="128" height="40" fill="#edf2ff" stroke="#3157c8"/><text x="74" y="40" fill="#243d83">Server ID</text>
+<rect x="138" y="15" width="156" height="40" fill="#fff5e9" stroke="#c87521"/><text x="216" y="40" fill="#a85e17">Nonce (64 bits)</text>
+<rect x="294" y="15" width="118" height="40" fill="#edf2ff" stroke="#3157c8"/><text x="353" y="40" fill="#243d83">T1</text>
+<rect x="412" y="15" width="118" height="40" fill="#edf2ff" stroke="#3157c8"/><text x="471" y="40" fill="#243d83">T2</text>
+<rect x="530" y="15" width="120" height="40" fill="#edf2ff" stroke="#3157c8"/><text x="590" y="40" fill="#243d83">T3</text>
+<rect x="10" y="55" width="640" height="38" fill="#21845b"/><text x="330" y="79" fill="#fff">HMAC-SHA256 (256 bits) = HMAC(K, M)</text></g>
+<text x="330" y="112" font-size="12" fill="#64748b" text-anchor="middle">ESP32 mbedTLS library · key never given to the test device C</text></svg>
+<p><b>العميل يتحقق من:</b> صحة MAC، هوية الخادم المصرح به، تطابق Nonce مع الطلب المعلّق، الطابع <bdi>T1</bdi> المُعاد (Echoed)، المهلة، وسياسة التصحيح (لا تصحيح مفرط). <b>تُستهلك كل Nonce بعد القبول</b>. وتُوقَّع أوامر الأحداث منفصلة إذا كانت ضمن التقييم.</p>
+<table><tr><th>التهديد</th><th>الإجراء المضاد</th></tr>
+<tr><td>Timestamp manipulation (التلاعب بالطوابع)</td><td dir="ltr" style="text-align:right"><bdi>HMAC-SHA256</bdi></td></tr>
+<tr><td>Server impersonation (انتحال الخادم)</td><td>المصادقة بمفتاح سري</td></tr>
+<tr><td>Replay (إعادة الإرسال)</td><td>Nonce جديدة + تتبع الطلبات</td></tr>
+<tr><td>Excessive correction (تصحيح مفرط)</td><td>سياسة التحقق من الإزاحة</td></tr>
+<tr><td>Delay attack (هجوم التأخير)</td><td>تصفية RTT وقياسات متكررة (<b>تخفيف جزئي</b>)</td></tr>
+<tr><td>Denial of service (حجب الخدمة)</td><td>تحديد المعدل + المهلات</td></tr></table>
+<div class="note"><b>سؤال التمرين 8:</b> هل يمكن لتأخير رد مُصادق عليه، <b>دون تعديله</b>، أن يحرّف المزامنة؟<br><b>الجواب:</b> نعم. المهاجم يحجز الرد ثم يمرره متأخراً (في اتجاه واحد فقط)، فيصبح الطريقان غير متناظرين، وصيغة θ تفترض التناظر، فتنحرف الإزاحة بنصف التأخير المضاف. MAC يبقى صحيحاً لأن المحتوى لم يتغير. إذن <b>المصادقة تحمي سلامة المحتوى وأصله، لا توقيت وصوله</b>؛ ولهذا التخفيف جزئي فقط (رفض العينات ذات RTT الكبير، أخذ عدة قياسات).</div>
+</section>
+
+<section class="card"><h2>6. تقييم الأداء والتسليم — Performance Evaluation</h2>
+<p>مقارنة الطرق الثلاث (بسيطة، شبيهة NTP، مؤمّنة) بالمقاييس: متوسط الإزاحة، انحرافها المعياري، متوسط RTT، زمن معالجة الخادم، الخطأ المستقل، حجم الرسالة، هل يُرفض التلاعب؟ هل تُرفض الإعادة؟ وعبء المصادقة.</p>
+<div class="note" style="text-align:center;font-size:17px"><span class="en">P_security = P̄_secure − P̄_unsecured</span></div>
+<p>عبء الأمن في الخادم في ظروف متطابقة. ويُقاس توليد HMAC والتحقق منه <b>منفصلين</b> بالمؤقت الرتيب (Monotonic timer)، لأن العمليات بعد <bdi>T3</bdi> لا تدخل في P.</p>
+<table><tr><th>المعيار</th><th>النقاط</th></tr>
+<tr><td>اتصال <bdi>ESP32</bdi></td><td dir="ltr" style="text-align:right">3</td></tr><tr><td>مزامنة الساعات</td><td dir="ltr" style="text-align:right">4</td></tr>
+<tr><td>جدولة الأحداث الموزعة</td><td dir="ltr" style="text-align:right">3</td></tr><tr><td>تقييم حِمل التطبيق</td><td dir="ltr" style="text-align:right">3</td></tr>
+<tr><td>تنفيذ الأمن واختباره</td><td dir="ltr" style="text-align:right">5</td></tr><tr><td>التحليل العلمي والتقرير</td><td dir="ltr" style="text-align:right">2</td></tr>
+<tr><td><b>المجموع</b></td><td dir="ltr" style="text-align:right"><b>20</b></td></tr></table>
+<div class="warn"><b>حدود المخبر:</b> التبادل رباعي الطوابع <b>مستوحى من NTP</b> وليس تنفيذاً كاملاً لـ NTP أو SNTP. <b>الإزاحة المقدرة ليست هي الخطأ الحقيقي المستقل</b>؛ للتقييم الصارم نحتاج إشارة GPIO مرجعية مشتركة أو جهاز قياس خارجي.</div>
+</section>
+
+<section class="card"><h2>7. مخبر <bdi>ESP-NOW</bdi>: مزامنة Master–Slave — <bdi>lab03</bdi></h2>
+<h3>7.1 مبدأ Master–Slave (Initiator–Responder)</h3>
+<p>عقدة واحدة هي <b>مصدر الوقت المرجعي (Master)</b>، تبث مرجعها دورياً. الـ Slave عند استقبال <span class="en">t_master</span> يقرأ ساعته <span class="en">t_local</span> ويحسب:</p>
+<div class="note" style="text-align:center;font-size:17px"><span class="en">θ = t_master − t_local</span> &nbsp;·&nbsp; <span class="en">t̂_master(t) = t_local(t) + θ</span></div>
+<div class="warn"><b>حدود البث أحادي الاتجاه (بلا قياس ذهاب وإياب):</b> θ يفسده <b>التأخير غير المتناظر</b> للطريق، والدقة محدودة أساساً بـ: دقة الختم الزمني (<span class="en">esp_timer</span>)، زمن الوصول للوسط والطوابير اللاسلكية، تذبذب جدولة نظام التشغيل في مهمة الاستقبال، وانحراف المذبذب المحلي بين جولتي مزامنة.</div>
+<h3>7.2 وحدة <bdi>ESP-NOW</bdi> للمزامنة</h3>
+<p><b><bdi>ESP-NOW</bdi>:</b> بروتوكول <bdi>Wi-Fi</bdi> خاص بـ Espressif، <b>بلا اتصال (Connectionless)</b>، يسمح بتبادل إطارات قصيرة بزمن منخفض بين أجهزة مقترنة <b>دون نقطة وصول</b>. وفوقه خدمة مزامنة في <bdi>ESP-IDF</bdi> بدورين:</p>
+<svg viewBox="0 0 660 170" role="img" aria-label="دورا المزامنة في ESP-NOW">
+<g font-size="12.5" text-anchor="middle">
+<rect x="10" y="20" width="250" height="130" rx="14" fill="#21845b"/><text x="135" y="46" fill="#fff" font-weight="bold" font-size="14">Initiator (master)</text><text x="135" y="72" fill="#d1fae5">owns reference time base</text><text x="135" y="92" fill="#d1fae5">broadcasts every sync_interval_ms</text><text x="135" y="112" fill="#d1fae5">(5000 ms in the lab)</text><text x="135" y="134" fill="#fff" font-weight="bold">never adjusts its own clock</text>
+<rect x="400" y="20" width="250" height="130" rx="14" fill="#243d83"/><text x="525" y="46" fill="#fff" font-weight="bold" font-size="14">Responder (slave)</text><text x="525" y="72" fill="#dbe4ff">computes offset vs local timer</text><text x="525" y="92" fill="#dbe4ff">posts TIMESYNC_SYNCED event</text><text x="525" y="112" fill="#dbe4ff">(offset + drift)</text><text x="525" y="134" fill="#fff" font-weight="bold">max_drift_ms = 100 → hard fix</text>
+<text x="330" y="70" fill="#176746" font-weight="bold">sync frames</text></g>
+<line x1="262" y1="85" x2="396" y2="85" stroke="#21845b" stroke-width="2.5" marker-end="url(#mg)"/></svg>
+<p>إذا تجاوز الانحراف العتبة <span class="en">max_drift_ms</span> يُطبَّق <b>تصحيح صارم (Hard correction)</b> بدل التعديل التدريجي.</p>
+<div class="good"><b>الأداء المتوقع:</b> مزامنة <b>برمجية</b>؛ الخطأ المتبقي من <b>مئات الميكروثواني إلى بضع ميلي ثوانٍ</b>، يغلب عليه تذبذب الحزم وجدولة المهام. كافية تماماً لختم قياسات الحساسات بمقياس 10–100 ms، لكنها <b>ليست بديلاً</b> عن <b><bdi>IEEE 1588</bdi> (PTP)</b> أو <b><bdi>Wi-Fi FTM</bdi></b> عندما نحتاج دقة أقل من الميكروثانية.</div>
+<h3>7.3 مراحل المخبر</h3>
+<table><tr><th>المرحلة</th><th>المحتوى</th></tr>
+<tr><td><b>1. البيئة</b></td><td><span class="en">idf.py --version</span> (<bdi>v5.x)</bdi> · <span class="en">idf.py create-project esp32_clock_sync_lab</span> · تبعية <span class="en">espressif/esp-now: "^2.5.0"</span> في <span class="en">main/idf_component.yml</span> · <span class="en">idf.py set-target esp32</span></td></tr>
+<tr><td dir="ltr" style="text-align:right"><b>2. Master</b></td><td>تهيئة <bdi>NVS + Wi-Fi</bdi> بوضع Station (دون الاتصال بنقطة وصول) + <bdi>ESP-NOW</bdi> · <span class="en">espnow_time_initiator_start</span> مع <span class="en">sync_interval_ms = 5000</span> · <span class="en">idf.py -p /dev/ttyUSB0 build flash monitor</span> · تسجيل عنوان MAC</td></tr>
+<tr><td dir="ltr" style="text-align:right"><b>3. Slave</b></td><td>تسجيل معالج الأحداث <span class="en">timesync_event_handler</span> · <span class="en">espnow_time_responder_start</span> مع <span class="en">max_drift_ms = 100</span> · طلب مزامنة أولية · طباعة <span class="en">get_synced_time_us()</span> كل ثانية · <span class="en">/dev/ttyUSB1</span></td></tr>
+<tr><td><b>4. التحقق</b></td><td>4.1 السجلات (سطر SYNC بانحراف صغير) · 4.2 نبضات GPIO بـ 1 Hz · 4.3 راسم إشارة: Δt بين الحافتين = الخطأ المتبقي (20 قياساً في 10 دقائق) · 4.4 التحليل</td></tr></table>
+<div class="warn"><b>شرط مهم:</b> اللوحتان مبنيتان لنفس الهدف ونفس <b>قناة <bdi>Wi-Fi</bdi></b>؛ <bdi>ESP-NOW</bdi> يتطلب أن يعمل الطرفان على نفس القناة.</div>
+<h3>7.4 قياس الخطأ بالعتاد: محاذاة النبضات</h3>
+<svg viewBox="0 0 660 170" role="img" aria-label="قياس فرق الحافتين على راسم الإشارة">
+<g font-size="12.5" font-weight="bold"><text x="10" y="45" fill="#21845b">CH1 master</text><text x="10" y="115" fill="#243d83">CH2 slave</text></g>
+<path d="M110 60 L200 60 L200 25 L380 25 L380 60 L560 60 L560 25 L640 25" fill="none" stroke="#21845b" stroke-width="2.5"/>
+<path d="M110 130 L215 130 L215 95 L395 95 L395 130 L575 130 L575 95 L640 95" fill="none" stroke="#3157c8" stroke-width="2.5"/>
+<g stroke="#c87521" stroke-width="1.5" stroke-dasharray="4 3"><line x1="200" y1="20" x2="200" y2="150"/><line x1="215" y1="20" x2="215" y2="150"/></g>
+<text x="207" y="165" font-size="13" fill="#a85e17" text-anchor="middle" font-weight="bold">Δt = residual sync error</text></svg>
+<ul><li><b>Master:</b> يقلب GPIO كل ثانية حسب ساعته <span class="en">esp_timer_get_time()</span>.</li>
+<li><b>Slave:</b> يقلب GPIO حسب <b>الوقت المتزامن</b> <span class="en">get_synced_time_us()</span>، مع محاذاة الحافة الأولى على مضاعف الثانية التالي.</li>
+<li><b>التحسين الاختياري:</b> توليد الحافة في مقاطعة مؤقت عتادي (<span class="en">esp_timer_create</span> أو <span class="en">gptimer</span>) بدل حلقة داخل مهمة، لعزل أثر الجدولة.</li></ul>
+<div class="note"><b>التحليل المطلوب:</b> متوسط وانحراف معياري لقيم drift من السجلات (10–15 دقيقة) ولـ Δt من راسم الإشارة، مقارنة التقديرين وتفسير الفرق، ومناقشة مصادر الخطأ: تنافس قناة <bdi>Wi-Fi</bdi>، دقة <span class="en">esp_timer</span>، تأخير جدولة RTOS، وانحراف المذبذب بين جولتين.</div>
+<table><tr><th>العَرَض</th><th>السبب والعلاج</th></tr>
+<tr><td>لا حدث SYNC</td><td>قنوات <bdi>Wi-Fi</bdi> مختلفة، القرين غير مضاف، خارج المدى ← افحص القناة وعناوين MAC</td></tr>
+<tr><td>انحراف كبير جداً (&gt; 500 ms)</td><td>اللوحتان أقلعتا بفارق كبير ← انتظر عدة جولات أو استدعِ <span class="en">espnow_time_responder_request()</span></td></tr>
+<tr><td>فقدان مزامنة متقطع</td><td>تنافس مع نقاط وصول قريبة ← غيّر القناة أو قلّل فترة المزامنة</td></tr>
+<tr><td>النبضات غير متحاذية</td><td>Slave يستعمل المؤقت <b>المحلي</b> بدل <span class="en">get_synced_time_us()</span></td></tr>
+<tr><td>نوع غير معروف عند البناء</td><td>مكوّن <bdi>esp-now</bdi> مفقود أو قديم ← حدّث التبعية و <span class="en">idf.py fullclean</span></td></tr></table>
+<p><b>معايير التقييم:</b> نشر Master و <bdi>Slave 20</bdi>% · جودة الكود 15% · جودة القياسات 25% · عمق التحليل 25% · بنية التقرير 15%.</p>
+</section>
+
+<section class="card"><h2>ورقة المراجعة السريعة</h2>
+<table><tr><th>المفهوم</th><th>الفكرة الأساسية</th></tr>
+<tr><td dir="ltr" style="text-align:right">esp_timer_get_time()</td><td>µs منذ الإقلاع على 64 بت، ليس UTC.</td></tr>
+<tr><td>نموذج الساعة</td><td>C = αt + β؛ α = المعدل (Drift)، β = الإزاحة.</td></tr>
+<tr><td dir="ltr" style="text-align:right">Offset vs Drift</td><td>فرق في القراءة / فرق في السرعة يكبّر الفرق مع الزمن.</td></tr>
+<tr><td>البلورة</td><td>عشرات ppm ← عدة ثوانٍ يومياً.</td></tr>
+<tr><td>البسيطة</td><td>θ = T_server − T_receive؛ منحازة بتأخير الشبكة.</td></tr>
+<tr><td>رباعية الطوابع</td><td dir="ltr" style="text-align:right">θ = ((<bdi>T2</bdi>−<bdi>T1)</bdi>+(<bdi>T3</bdi>−<bdi>T4)</bdi>)/2 · δ = (<bdi>T4</bdi>−<bdi>T1)</bdi>−(<bdi>T3</bdi>−<bdi>T2)</bdi> · <bdi>P = T3</bdi>−<bdi>T2</bdi> · D = δ/2.</td></tr>
+<tr><td>المثال العددي</td><td dir="ltr" style="text-align:right">1000, 1150, 1170, 1100 ← θ = 110 · δ = 80 · <bdi>P = 20</bdi> · <bdi>D = 40 ms</bdi>.</td></tr>
+<tr><td>الافتراض</td><td>طريقان متناظران؛ عدم التناظر ← خطأ = نصف الفرق.</td></tr>
+<tr><td>الحدث المجدول</td><td>T_event = T_server + 5 s؛ <bdi>GPIO 23</bdi>؛ يلغي أثر تأخير الأمر.</td></tr>
+<tr><td>حِمل الخادم</td><td>يُطرح عبر P؛ لا يفسد θ.</td></tr>
+<tr><td dir="ltr" style="text-align:right">Precision vs Accuracy</td><td>تكرارية / قرب من الحقيقة.</td></tr>
+<tr><td dir="ltr" style="text-align:right">Replay</td><td>الأصالة ≠ الحداثة ← Nonce جديدة تُستهلك.</td></tr>
+<tr><td dir="ltr" style="text-align:right"><bdi>HMAC-SHA256</bdi></td><td><bdi>ServerID + Nonce</bdi>(64) + <bdi>T1 + T2 + T3 + MAC</bdi>(256)؛ mbedTLS.</td></tr>
+<tr><td dir="ltr" style="text-align:right">Delay attack</td><td>MAC لا يمنعه؛ تصفية RTT = تخفيف جزئي.</td></tr>
+<tr><td dir="ltr" style="text-align:right">P_security</td><td dir="ltr" style="text-align:right">P̄_secure − P̄_unsecured.</td></tr>
+<tr><td dir="ltr" style="text-align:right"><bdi>ESP-NOW</bdi></td><td>بلا اتصال، بلا نقطة وصول، نفس القناة.</td></tr>
+<tr><td dir="ltr" style="text-align:right">Initiator / Responder</td><td>يبث كل 5000 ms ولا يصحح نفسه / يحسب الإزاحة؛ <bdi>max_drift_ms = 100</bdi>.</td></tr>
+<tr><td>دقة <bdi>ESP-NOW</bdi></td><td>مئات µs إلى بضع ms؛ ليس بديلاً عن PTP أو <bdi>Wi-Fi FTM</bdi>.</td></tr>
+<tr><td dir="ltr" style="text-align:right">Δt</td><td>فرق حافتي النبضتين على راسم الإشارة = الخطأ الحقيقي.</td></tr></table>
+</section>
+</main><footer>تم إعداد هذا الملخص اعتماداً على ملفي <bdi>ESP32_IoT_Lab.tex</bdi> و <bdi>lab03.tex</bdi> في مشروع Overleaf للمقياس.</footer>
+<script src="web.js"></script></body></html>

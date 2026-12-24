@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ملخص الجزء 2 | Labs 1-2 ESP32 to PC</title>
+<style>
+
+:root{--ink:#172033;--muted:#64748b;--bg:#f3f6fb;--card:#fff;--blue:#3157c8;--green:#21845b;--orange:#c87521;--red:#c44747;--line:#dce4ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.85}header{background:linear-gradient(125deg,#15254a,#344fa6 60%,#087f8c);color:white;padding:36px 20px;text-align:center}header h1{font-size:clamp(25px,4vw,39px);margin:0}header p{margin:5px;color:#e0eaff}.tag{display:inline-block;border:1px solid #ffffff70;border-radius:25px;padding:3px 13px;font-size:13px}main{max-width:1050px;margin:24px auto;padding:0 16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:17px 0;box-shadow:0 5px 18px #2538580a}h2{font-size:23px;margin:0 0 12px;color:#243d83;border-bottom:2px solid #e7edfa;padding-bottom:8px}h3{font-size:18px;margin:18px 0 8px;color:#245e79}.en{direction:ltr;unicode-bidi:embed;display:inline-block;color:#3655a6;font-weight:bold}.lead{font-size:17px;color:#334155}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}.mini{background:#f7f9fd;border:1px solid var(--line);padding:13px;border-radius:12px}.mini b{color:#29499a}.note,.warn,.good{padding:12px 15px;border-radius:9px;margin:13px 0}.note{background:#eef5ff;border-right:4px solid var(--blue)}.warn{background:#fff6ed;border-right:4px solid var(--orange)}.good{background:#effaf4;border-right:4px solid var(--green)}.flow{display:flex;align-items:stretch;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}.node{background:#edf2ff;border:1px solid #b9c8f4;border-radius:11px;padding:11px;text-align:center;min-width:125px;flex:1}.node strong{display:block;color:#2848a0}.arrow{align-self:center;color:#7585aa;font-size:22px}svg{max-width:100%;height:auto;display:block;margin:12px auto;direction:ltr;unicode-bidi:isolate}.caption{text-align:center;color:var(--muted);font-size:13px}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:9px;text-align:right;vertical-align:top}th{background:#eaf0ff;color:#263f86}tr:nth-child(even) td{background:#fafcff}ul,ol{padding-right:24px}li{margin:5px 0}footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}@media(max-width:600px){.card{padding:16px}table{font-size:12px}th,td{padding:6px}}@media print{body{background:white}.card{box-shadow:none;break-inside:avoid}header{print-color-adjust:exact}.note,.warn,.good,th{print-color-adjust:exact}}
+
+bdi{white-space:nowrap}
+.vid{margin:18px 0 8px;padding:12px;border-radius:16px;background:linear-gradient(90deg,#fff1f1,#fff);border:1px solid #f3b4b4;border-right:5px solid #e62117}.vid .vh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;color:#7a1010}.vid .play{width:34px;height:34px;border-radius:50%;background:#e62117;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px}.vid .vt{color:#555;font-size:.92em}.vid video{display:block;width:100%;max-width:360px;aspect-ratio:9/16;margin:0 auto;border-radius:12px;background:#000}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3157c8"/></marker>
+<marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c44747"/></marker>
+<marker id="mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c87521"/></marker>
+<marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#21845b"/></marker>
+</defs></svg><header><h1>الجزء 2: مخبرا <bdi>ESP32</bdi> ← الحاسوب</h1><p><bdi>Lab 1</bdi>: ESP32-to-PC Data Logging · <bdi>Lab 2</bdi>: Real-Time Monitoring and Control</p><span class="tag">IoT Application Development and Deployment · ملخص للفهم مع المخططات</span></header><main>
+
+<section class="card"><h2>خريطة الجزء — Big Picture</h2>
+<p class="lead">المخبران يبنيان خطوة خطوة على مخبر <bdi>BME280</bdi> في الفصل الأول: الاتصال عبر <b>USB التسلسلي</b> يؤدي دور "طبقة الاتصال"، والحاسوب يؤدي دور "السحابة والتطبيق".</p>
+<table><tr><th></th><th dir="ltr" style="text-align:right"><bdi>Lab 1</bdi> — Data Logging</th><th dir="ltr" style="text-align:right"><bdi>Lab 2</bdi> — Monitoring &amp; Control</th></tr>
+<tr><td>المدة · المستوى</td><td>30–45 دقيقة · مبتدئ</td><td>60–90 دقيقة · مبتدئ إلى متوسط</td></tr>
+<tr><td>الاتجاه</td><td>اتجاه واحد: <bdi>ESP32</bdi> ← PC</td><td><b>اتجاهان</b>: قياسات ← PC، وأوامر <bdi>ON/OFF</bdi> ← <bdi>ESP32</bdi></td></tr>
+<tr><td>كل كم؟</td><td>كل 2 ثانية (2000 ms)</td><td>كل 500 ms</td></tr>
+<tr><td>الحساس</td><td>لا يوجد: قيم مثالية يولّدها <bdi>ESP32</bdi></td><td>لا يوجد: قيم <b>محاكاة</b> بموجة جيبية</td></tr>
+<tr><td>برنامج الحاسوب</td><td><span class="en">pc_logger.py</span> ← ملف CSV</td><td><span class="en">pc_dashboard.py</span> ← رسم حي + أزرار + CSV</td></tr>
+<tr><td>الطبقات الموضحة</td><td>جمع البيانات + الاتصال + التخزين</td><td>جمع البيانات + الاتصال + <b>التشغيل</b> (LED)</td></tr></table>
+</section>
+
+<section class="card"><h2>1. المخبر 1: تسجيل البيانات من <bdi>ESP32</bdi> إلى الحاسوب — <bdi>Lab 1</bdi></h2>
+<p><b>الهدف:</b> توصيل <bdi>ESP32</bdi> بالحاسوب عبر USB التسلسلي، إرسال قياس كل ثانيتين، وتسجيل القياسات مع <b>طوابع زمنية من الحاسوب</b> في ملف CSV.</p>
+<h3>1.1 المتطلبات</h3>
+<ul><li>لوحة <bdi>ESP32</bdi> وكابل USB <b>قادر على نقل البيانات</b> (بعض الكابلات للشحن فقط).</li>
+<li>Arduino IDE مع دعم لوحات <bdi>ESP32</bdi>.</li>
+<li><bdi>Python 3</bdi> ومكتبة <span class="en">pyserial</span>: <span class="en">python -m pip install pyserial</span>.</li></ul>
+<h3>1.2 الاتصال وتدفق البيانات</h3>
+<svg viewBox="0 0 660 130" role="img" aria-label="تدفق بيانات المخبر الأول">
+<g font-size="13" text-anchor="middle">
+<rect x="10" y="30" width="180" height="64" rx="12" fill="#243d83"/><text x="100" y="56" fill="#fff" font-weight="bold">ESP32</text><text x="100" y="76" fill="#dbe4ff" font-size="11.5">USB serial · 115200 baud</text>
+<rect x="240" y="30" width="180" height="64" rx="12" fill="#c87521"/><text x="330" y="56" fill="#fff" font-weight="bold">PC Python script</text><text x="330" y="76" fill="#fff3e0" font-size="11.5">pc_logger.py + timestamp</text>
+<rect x="470" y="30" width="180" height="64" rx="12" fill="#21845b"/><text x="560" y="56" fill="#fff" font-weight="bold">CSV file</text><text x="560" y="76" fill="#d1fae5" font-size="11.5">esp32_data.csv</text>
+<text x="215" y="22" fill="#243d83" font-size="11.5">"1,2000,20.5"</text></g>
+<g stroke="#3157c8" stroke-width="2"><line x1="192" y1="62" x2="236" y2="62" marker-end="url(#mb)"/><line x1="422" y1="62" x2="466" y2="62" marker-end="url(#mb)"/></g>
+<text x="330" y="120" font-size="12" fill="#64748b" text-anchor="middle">no extra wiring · select the right ESP32 board and port in Arduino IDE</text></svg>
+<p><b>صيغة كل سطر يرسله <bdi>ESP32</bdi>:</b> <span class="en">sample_number,esp32_millis,value</span> (رقم العينة، الوقت منذ تشغيل <bdi>ESP32</bdi> بالميلي ثانية، القيمة).</p>
+
+<h3>1.3 برنامج الحاسوب خطوة خطوة — pc_logger.py</h3>
+<svg viewBox="0 0 660 300" role="img" aria-label="منطق برنامج التسجيل">
+<g font-size="12.5" text-anchor="middle">
+<rect x="180" y="5" width="300" height="38" rx="10" fill="#243d83"/><text x="330" y="29" fill="#fff" font-weight="bold">open serial (PORT, 115200, timeout=3) + CSV</text>
+<rect x="180" y="55" width="300" height="34" rx="8" fill="#edf2ff" stroke="#3157c8"/><text x="330" y="77" fill="#243d83">write header row</text>
+<rect x="180" y="101" width="300" height="34" rx="8" fill="#edf2ff" stroke="#3157c8"/><text x="330" y="123" fill="#243d83">readline → decode → strip → split(",")</text>
+<rect x="215" y="147" width="230" height="38" rx="19" fill="#fff5e9" stroke="#c87521"/><text x="330" y="171" fill="#a85e17" font-weight="bold">3 fields &amp; numbers valid?</text>
+<rect x="180" y="200" width="300" height="34" rx="8" fill="#effaf4" stroke="#21845b"/><text x="330" y="222" fill="#176746">add PC timestamp (isoformat seconds)</text>
+<rect x="180" y="246" width="300" height="34" rx="8" fill="#effaf4" stroke="#21845b"/><text x="330" y="268" fill="#176746">writerow + flush + print</text>
+<rect x="520" y="147" width="135" height="38" rx="8" fill="#fff0ed" stroke="#c44747"/><text x="587" y="171" fill="#a93434">continue (skip)</text>
+<rect x="5" y="230" width="150" height="50" rx="8" fill="#f7f9fd" stroke="#9aa3b5"/><text x="80" y="252" fill="#334155">Ctrl+C →</text><text x="80" y="270" fill="#334155">"Saved …"</text></g>
+<g stroke="#3157c8" stroke-width="1.6" fill="none"><line x1="330" y1="45" x2="330" y2="52" marker-end="url(#mb)"/><line x1="330" y1="91" x2="330" y2="98" marker-end="url(#mb)"/><line x1="330" y1="137" x2="330" y2="144" marker-end="url(#mb)"/><line x1="330" y1="187" x2="330" y2="197" marker-end="url(#mb)"/><line x1="330" y1="236" x2="330" y2="243" marker-end="url(#mb)"/><line x1="447" y1="166" x2="516" y2="166" stroke="#c44747" marker-end="url(#mr)"/><path d="M482 263 L620 263 L620 118 L484 118" stroke="#21845b" stroke-dasharray="5 4" marker-end="url(#mg)"/></g>
+<text x="482" y="160" font-size="11" fill="#a93434">no</text><text x="345" y="196" font-size="11" fill="#176746">yes</text><text x="635" y="200" font-size="11" fill="#176746">loop</text></svg>
+<p>الصفّ الأول (الترويسة): <span class="en">pc_timestamp, sample_number, esp32_millis, value</span>. السطر غير الصالح (عدد حقول ليس 3، أو تحويل رقمي فاشل · ValueError) يُتجاهل.</p>
+<div class="warn"><b>قبل تشغيل Python:</b> أغلق <b>Serial Monitor</b> في Arduino IDE، لأن البرنامجين لا يستطيعان عادةً استعمال نفس المنفذ التسلسلي معاً. ضع <span class="en">PORT</span> المناسب: <span class="en">COM3</span> في Windows، <span class="en">/dev/ttyUSB0</span> في Linux، <span class="en">/dev/cu.usbserial-...</span> في macOS. شغّل <span class="en">python pc_logger.py</span> واضغط <span class="en">Ctrl+C</span> بعد عشر قراءات.</div>
+<h3>1.4 ملف CSV المتوقع</h3>
+<table><tr><th dir="ltr" style="text-align:right">pc_timestamp</th><th dir="ltr" style="text-align:right">sample_number</th><th dir="ltr" style="text-align:right"><bdi>esp32_millis</bdi></th><th dir="ltr" style="text-align:right">value</th></tr>
+<tr><td dir="ltr" style="text-align:right">2026-10-13<bdi>T10</bdi>:00:02</td><td dir="ltr" style="text-align:right">1</td><td dir="ltr" style="text-align:right">2000</td><td dir="ltr" style="text-align:right">20.5</td></tr>
+<tr><td dir="ltr" style="text-align:right">2026-10-13<bdi>T10</bdi>:00:04</td><td dir="ltr" style="text-align:right">2</td><td dir="ltr" style="text-align:right">4000</td><td dir="ltr" style="text-align:right">21.0</td></tr>
+<tr><td dir="ltr" style="text-align:right">2026-10-13<bdi>T10</bdi>:00:06</td><td dir="ltr" style="text-align:right">3</td><td dir="ltr" style="text-align:right">6000</td><td dir="ltr" style="text-align:right">21.5</td></tr></table>
+<p class="caption">الملف يُنشأ في المجلد الذي شُغّل منه Python. الأوقات الفعلية ستختلف.</p>
+<h3>1.5 مهام الطالب وأجوبتها</h3>
+<ol><li>جمع 10 قياسات على الأقل وفتح الملف في برنامج جداول.</li>
+<li>تغيير فترة الإرسال من 2000 ms إلى 1000 ms وإعادة التجربة ← يصبح الفرق بين صفّين ثانية واحدة، ويتضاعف عدد الصفوف في نفس المدة.</li>
+<li>أسئلة:</li></ol>
+<div class="note"><b>ما الفرق بين وقت تشغيل <bdi>ESP32</bdi> والطابع الزمني للحاسوب؟</b><br><span class="en">esp32_millis</span> = عدد الميلي ثانية منذ إقلاع <bdi>ESP32</bdi> (<b>زمن نسبي</b>، يرجع للصفر عند كل إعادة تشغيل، وليس تاريخاً ولا ساعة حقيقية). <span class="en">pc_timestamp</span> = <b>التاريخ والساعة الفعليان</b> من ساعة الحاسوب لحظة استقبال السطر. الأول يقيس الفترات بين العينات بدقة من جهة الجهاز، والثاني يربط القياس بزمن حقيقي.<br><br>
+<b>لماذا نستعمل <span class="en">flush()</span> بعد كل صف؟</b><br>لأن الكتابة في الملف تُخزَّن مؤقتاً في الذاكرة. <span class="en">flush()</span> يدفعها فوراً إلى القرص، فلا نخسر البيانات إذا توقف البرنامج فجأة (<bdi>Ctrl+C</bdi>، انقطاع الكهرباء، خطأ).</div>
+<div class="good"><b>حل المشاكل (Troubleshooting):</b> لا بيانات ← افحص كابل البيانات، اختيار المنفذ، تعريفات <bdi>ESP32</bdi>، وسرعة 115200. المنفذ مشغول ← أغلق Serial Monitor. الجهاز يُعاد تشغيله عند فتح المنفذ ← قارئ Python يتجاهل الأسطر غير البيانية تلقائياً.</div>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 1</b><span class="vt">المخبر 1: تسجيل البيانات في CSV</span></div><video controls preload="none" playsinline poster="videos2/part1.jpg" src="videos2/part1.mp4"></video></div>
+</section>
+
+<section class="card"><h2>2. المخبر 2: المراقبة والتحكم في الوقت الحقيقي — <bdi>Lab 2</bdi></h2>
+<p><b>الأهداف:</b> بنهاية المخبر يستطيع الطالب (i) إرسال قياسات دورية من <bdi>ESP32</bdi> إلى الحاسوب، (ii) رسمها في الوقت الحقيقي، (iii) إرسال أوامر <bdi>LED ON/OFF</bdi> إلى <bdi>ESP32</bdi>، (iv) تخزين البيانات مع الطوابع الزمنية في CSV. المخبر يوضح <b>جمع البيانات والاتصال والتشغيل</b>.</p>
+<div class="warn"><b>ملاحظة مهمة:</b> التحكم اليدوي في LED <b>ليس بعد</b> متحكماً آلياً بحلقة مغلقة (<bdi>Closed-loop)</bdi>، لأن الإنسان هو من يقرر الضغط على الزر.</div>
+<h3>2.1 المعدات والبرمجيات</h3>
+<ul><li><bdi>ESP32</bdi>، كابل USB للبيانات، حاسوب؛ اختيارياً LED خارجي ومقاومة <b>220–330 Ω</b>.</li>
+<li>Arduino IDE مع دعم <bdi>ESP32</bdi>؛ <bdi>Python 3</bdi> مع Tkinter و <span class="en">pyserial</span> و <span class="en">matplotlib</span>.</li>
+<li>الملفان <span class="en">esp32_lab2.ino</span> و <span class="en">pc_dashboard.py</span>.</li></ul>
+<div class="note"><b>التوصيل الاختياري:</b> <bdi>GPIO 2</bdi> ← مقاومة ← مصعد LED (+)، ومهبط LED (−) ← GND. بعض لوحات <bdi>ESP32</bdi> فيها LED مدمج على <bdi>GPIO 2</bdi>. <b>لا توصل LED مباشرة دون مقاومة تحديد التيار.</b></div>
+<h3>2.2 المعمارية وبروتوكول البيانات</h3>
+<svg viewBox="0 0 660 200" role="img" aria-label="الاتصال ثنائي الاتجاه في المخبر الثاني">
+<g font-size="13" text-anchor="middle">
+<rect x="10" y="40" width="200" height="110" rx="14" fill="#243d83"/><text x="110" y="70" fill="#fff" font-weight="bold" font-size="15">ESP32</text><text x="110" y="95" fill="#dbe4ff" font-size="12">periodic sample (500 ms)</text><text x="110" y="115" fill="#dbe4ff" font-size="12">sine-wave value</text><text x="110" y="135" fill="#dbe4ff" font-size="12">LED on GPIO 2</text>
+<rect x="450" y="40" width="200" height="110" rx="14" fill="#c87521"/><text x="550" y="70" fill="#fff" font-weight="bold" font-size="15">PC / Python</text><text x="550" y="95" fill="#fff3e0" font-size="12">live plot (last 100)</text><text x="550" y="115" fill="#fff3e0" font-size="12">LED ON / OFF buttons</text><text x="550" y="135" fill="#fff3e0" font-size="12">esp32_lab2_data.csv</text>
+<text x="330" y="62" fill="#243d83" font-weight="bold">"elapsed_ms,value,led_state\n"</text><text x="330" y="80" fill="#64748b" font-size="11.5">e.g. 1500,24.96,1</text>
+<text x="330" y="132" fill="#a85e17" font-weight="bold">"ON\n" or "OFF\n"</text><text x="330" y="150" fill="#64748b" font-size="11.5">ASCII commands</text>
+<text x="330" y="188" fill="#243d83" font-size="12.5">USB serial · 115200 baud · newline ends every message</text></g>
+<g stroke-width="2"><line x1="212" y1="92" x2="446" y2="92" stroke="#3157c8" marker-end="url(#mb)"/><line x1="446" y1="112" x2="214" y2="112" stroke="#c87521" marker-end="url(#mo)"/></g></svg>
+<div class="note"><b>فكّر:</b> كيف يعرف المستقبل نهاية الرسالة في تدفق تسلسلي من البايتات؟<br><b>الجواب:</b> المنفذ التسلسلي ينقل <b>تدفقاً متصلاً من البايتات</b> بلا حدود بين الرسائل. حرف السطر الجديد <span class="en">\n</span> يعمل <b>فاصلاً (Delimiter)</b>: المستقبل يقرأ حتى <span class="en">\n</span> (مثل <span class="en">readline()</span>) فيحصل على رسالة كاملة واحدة، دون أن يخلط رسالتين أو يقطع رسالة في منتصفها.</div>
+<h3>2.3 تشغيل لوحة القيادة</h3>
+<ul><li>تثبيت: <span class="en">python -m pip install pyserial matplotlib</span>.</li>
+<li>أغلق Serial Monitor أولاً، ثم: <span class="en">python pc_dashboard.py COM3</span> (Windows) · <span class="en">/dev/ttyUSB0</span> (Linux) · <span class="en">/dev/tty.usbserial-XXXX</span> (macOS). قد يكون <span class="en">/dev/ttyACM0</span>، وفي Linux قد تحتاج ضبط صلاحيات المنفذ.</li>
+<li>البرنامج يرسم <b>آخر 100 عينة</b>، يوفر زرّي <bdi>ON/OFF</bdi>، وينشئ <span class="en">esp32_lab2_data.csv</span>. أغلق النافذة لتحرير المنفذ والملف.</li></ul>
+<h3>2.4 الإجراء</h3>
+<ol><li>وصّل <bdi>ESP32</bdi> بكابل <b>بيانات</b> وارفع البرنامج.</li>
+<li>حدد المنفذ وشغّل لوحة القيادة به كوسيط.</li>
+<li>لاحظ المنحنى الدوري: يتحدث <b>مرتين في الثانية</b> تقريباً.</li>
+<li>اضغط LED ON و LED OFF ولاحظ الـ LED الفعلي وحالته المعروضة.</li>
+<li>اجمع 20 ثانية على الأقل ثم أغلق اللوحة.</li>
+<li>افتح ملف CSV وتحقق من أعمدته.</li></ol>
+<table><tr><th dir="ltr" style="text-align:right">pc_timestamp</th><th dir="ltr" style="text-align:right"><bdi>esp32_ms</bdi></th><th dir="ltr" style="text-align:right">value</th><th dir="ltr" style="text-align:right">led_state</th></tr>
+<tr><td dir="ltr" style="text-align:right">2026-10-13<bdi>T10</bdi>:00:00.500</td><td dir="ltr" style="text-align:right">500</td><td dir="ltr" style="text-align:right">24.33</td><td dir="ltr" style="text-align:right">0</td></tr>
+<tr><td dir="ltr" style="text-align:right">2026-10-13<bdi>T10</bdi>:00:01.000</td><td dir="ltr" style="text-align:right">1000</td><td dir="ltr" style="text-align:right">24.65</td><td dir="ltr" style="text-align:right">1</td></tr></table>
+<p class="caption">صفوف توضيحية فقط؛ القيم الفعلية تختلف.</p>
+<div class="vid"><div class="vh"><span class="play">▶</span><b>شاهد الفيديو · الجزء 2</b><span class="vt">المخبر 2: مراقبة وتحكم في الوقت الحقيقي</span></div><video controls preload="none" playsinline poster="videos2/part2.jpg" src="videos2/part2.mp4"></video></div>
+<h3>2.5 أسئلة الطالب وأجوبتها</h3>
+<div class="note"><b>1) غيّر <span class="en">SAMPLE_MS</span> من 500 إلى 1000. ماذا يتغير؟</b><br>يتحدث الرسم مرة في الثانية بدل مرتين، والفرق بين صفّين في CSV يصبح 1000 ms، وعدد الصفوف في 20 ثانية ينخفض من حوالي 40 إلى حوالي 20. ولأن الرسم يعرض آخر 100 عينة، يغطي الآن 100 ثانية بدل 50.<br><br>
+<b>2) الفرق بين <span class="en">esp32_ms</span> و <span class="en">pc_timestamp</span>؟</b><br>الأول زمن نسبي منذ إقلاع <bdi>ESP32</bdi> (ساعة الجهاز)، والثاني تاريخ وساعة حقيقيان من الحاسوب لحظة الاستقبال (ويشمل تأخير النقل). وهذا يمهّد لموضوع <b>مزامنة الساعات</b> في الجزء 3.<br><br>
+<b>3) لماذا ينتهي كل سطر بـ newline؟</b><br>ليكون فاصلاً بين الرسائل في التدفق التسلسلي (انظر "فكّر" أعلاه).<br><br>
+<b>4) افصل كابل USB أثناء التسجيل. ماذا يحدث وكيف نحسّن الاستعادة؟</b><br>تتوقف البيانات وقد يظهر خطأ في المنفذ أو يتجمد البرنامج. التحسين: التقاط الاستثناء، محاولة <b>إعادة الاتصال</b> دورياً، تسجيل وقت الانقطاع، وعدم فقدان الصفوف المكتوبة (بفضل <span class="en">flush</span>). وهذه ميزات الموثوقية في طبقة الاتصال (إعادة الإرسال، التخزين المؤقت، المهلات).<br><br>
+<b>5) التوسيع:</b> استبدل القيمة المحاكاة بحساس حقيقي، أو شغّل LED <b>آلياً</b> عندما يتجاوز القياس عتبة. هذا مثال على <b>سلوك CPS بالتغذية الراجعة</b> إذا كان القياس صادراً من العملية الفيزيائية نفسها المتحكَّم فيها، لأن القرار يُتخذ آلياً من القياس ويؤثر على نفس العملية (مثل مروحة البيت الزجاجي).</div>
+<div class="good"><b>المطلوب تسليمه:</b> (a) برنامج Arduino، (b) برنامج Python، (c) 20 ثانية على الأقل من بيانات CSV، (d) لقطة شاشة للرسم الحي، (e) أجوبة قصيرة عن الأسئلة.</div>
+</section>
+
+<section class="card"><h2>3. ربط المخبرين بالمعمارية</h2>
+<svg viewBox="0 0 660 170" role="img" aria-label="ربط المخبرين بطبقات المعمارية">
+<g font-size="12.5" text-anchor="middle">
+<rect x="10" y="20" width="200" height="130" rx="12" fill="#edf2ff" stroke="#3157c8"/><text x="110" y="44" fill="#243d83" font-weight="bold">Perception layer</text><text x="110" y="70" fill="#334155">ESP32 generates value</text><text x="110" y="92" fill="#334155">LED = actuator (Lab 2)</text><text x="110" y="114" fill="#334155">esp32 millis = device clock</text>
+<rect x="230" y="20" width="200" height="130" rx="12" fill="#effaf4" stroke="#21845b"/><text x="330" y="44" fill="#176746" font-weight="bold">Connectivity layer</text><text x="330" y="70" fill="#334155">USB serial (UART)</text><text x="330" y="92" fill="#334155">115200 baud</text><text x="330" y="114" fill="#334155">newline-delimited text</text>
+<rect x="450" y="20" width="200" height="130" rx="12" fill="#fff5e9" stroke="#c87521"/><text x="550" y="44" fill="#a85e17" font-weight="bold">Back-end + Application</text><text x="550" y="70" fill="#334155">Python = storage (CSV)</text><text x="550" y="92" fill="#334155">live plot = dashboard</text><text x="550" y="114" fill="#334155">buttons = control</text></g>
+<g stroke="#3157c8" stroke-width="1.8"><line x1="212" y1="85" x2="226" y2="85" marker-end="url(#mb)"/><line x1="432" y1="85" x2="446" y2="85" marker-end="url(#mb)"/></g></svg>
+</section>
+
+<section class="card"><h2>ورقة المراجعة السريعة</h2>
+<table><tr><th>المفهوم</th><th>الفكرة الأساسية</th></tr>
+<tr><td dir="ltr" style="text-align:right"><bdi>Lab 1</bdi></td><td><bdi>ESP32</bdi> ← <bdi>USB 115200</bdi> ← pc_logger.py ← <bdi>esp32_data.csv</bdi>؛ كل 2 ثانية؛ بلا حساس.</td></tr>
+<tr><td>صيغة <bdi>Lab 1</bdi></td><td>sample_number,<bdi>esp32_millis</bdi>,value؛ CSV يضيف pc_timestamp.</td></tr>
+<tr><td dir="ltr" style="text-align:right">pyserial</td><td>serial.Serial(PORT, 115200, <bdi>timeout=3)</bdi> ثم readline().</td></tr>
+<tr><td>الأسطر غير الصالحة</td><td>ليست 3 حقول أو ValueError ← continue.</td></tr>
+<tr><td dir="ltr" style="text-align:right">flush()</td><td>دفع البيانات للقرص فوراً ← لا ضياع عند التوقف المفاجئ.</td></tr>
+<tr><td dir="ltr" style="text-align:right">millis vs timestamp</td><td>زمن نسبي منذ الإقلاع / تاريخ وساعة حقيقيان من الحاسوب.</td></tr>
+<tr><td>المنفذ مشغول</td><td>أغلق Serial Monitor (برنامج واحد يملك المنفذ).</td></tr>
+<tr><td>المنافذ</td><td dir="ltr" style="text-align:right"><bdi>COM3</bdi> · /<bdi>dev/ttyUSB0</bdi> · /<bdi>dev/ttyACM0</bdi> · /<bdi>dev/cu.usbserial</bdi>.</td></tr>
+<tr><td dir="ltr" style="text-align:right"><bdi>Lab 2</bdi></td><td>كل 500 ms؛ elapsed_ms,value,led_state؛ موجة جيبية؛ أوامر <bdi>ON/OFF</bdi>.</td></tr>
+<tr><td dir="ltr" style="text-align:right">Dashboard</td><td><bdi>Tkinter + matplotlib</bdi>؛ آخر 100 عينة؛ <bdi>esp32_lab2_data.csv</bdi>.</td></tr>
+<tr><td dir="ltr" style="text-align:right">LED</td><td><bdi>GPIO 2</bdi> + مقاومة 220–330 Ω؛ لا LED دون مقاومة.</td></tr>
+<tr><td dir="ltr" style="text-align:right">Newline</td><td>فاصل الرسائل في التدفق التسلسلي.</td></tr>
+<tr><td>يدوي vs آلي</td><td>زر <bdi>ON/OFF</bdi> = ليس حلقة مغلقة؛ تشغيل آلي عند العتبة = CPS بتغذية راجعة.</td></tr>
+<tr><td>فصل USB</td><td>استثناء ← إعادة اتصال + تسجيل الانقطاع.</td></tr></table>
+</section>
+</main><footer>تم إعداد هذا الملخص اعتماداً على ملفي <bdi>lab01_esp32_csv.tex</bdi> و lab02_esp32_monitor_control.tex في مشروع Overleaf للمقياس.</footer>
+<script src="web.js"></script></body></html>
